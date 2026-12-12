@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es" data-theme="nordic-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#101216">
+  <meta name="description" content="Explora los proyectos de Kinetik Studio, experimenta con tipografía en movimiento y prepara un brief desde nuestro escritorio interactivo.">
+  <title>KINETIK OS — Kinetik Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c9e265' d='M1 2h5v20H1zM8 10l8-8h7L13 12l10 10h-7L8 14z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 26 24"><path fill="currentColor" stroke="none" d="M1 2h5v20H1zM8 10l8-8h7L13 12l10 10h-7L8 14zM16 12l8-8v16z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 18.5v-13A1.5 1.5 0 0 1 3.5 4H9l2.7 3h8.8A1.5 1.5 0 0 1 22 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5ZM2 10h20"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-12v16m4-10v4"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7.5 14H8m4 0h.5m4 0h.5m-9.5 3H8m4 0h.5"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M8.5 8.5v-3a3 3 0 1 0-3 3h13a3 3 0 1 0-3-3v13a3 3 0 1 0 3-3h-13a3 3 0 1 0 3 3z"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 15h14"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M9 7V4h11v11h-3"/><rect x="4" y="9" width="11" height="11" rx="1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-resize" viewBox="0 0 24 24"><path d="M5 20 20 5m-7 15 7-7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4.2 11a8 8 0 1 1 1.4 6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="m8 7 2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 5v10H4m5-5-5 5 5 5"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  </svg>
+
+  <canvas id="desktop" aria-hidden="true"></canvas>
+  <header class="menubar">
+    <h1><svg aria-hidden="true"><use href="#i-logo"/></svg>KINETIK <span>OS</span></h1>
+    <span id="active-title"></span>
+    <button class="shortcut palette-trigger" aria-label="Abrir comandos (Cmd o Ctrl + K)" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>Comandos
+      <kbd><svg aria-hidden="true"><use href="#i-command"/></svg>K</kbd>
+    </button>
+    <button id="theme" aria-label="Cambiar tema"><svg aria-hidden="true"><use href="#i-theme"/></svg></button>
+    <button id="audio" aria-label="Sonido ambiente" aria-pressed="false" title="Sonido ambiente"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
+    <time id="clock"></time>
+  </header>
+  <nav id="deck" aria-label="Aplicaciones"></nav>
+
+  <main aria-label="Escritorio de Kinetik Studio">
+    <section class="window" id="case-studies" aria-labelledby="cases-title">
+      <header class="titlebar"><h2 id="cases-title">Casos de Estudio</h2></header>
+      <div class="cases pane">
+        <nav id="projects" aria-label="Proyectos"></nav>
+        <article id="project" aria-live="polite">
+          <button id="preview" aria-label="Ampliar lámina del proyecto" aria-haspopup="dialog">
+            <canvas id="plate"></canvas>
+            <span><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </button>
+          <div class="details">
+            <div class="project-title"><h3></h3><time></time></div>
+            <p></p>
+            <dl></dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="window" id="kinetic-lab" aria-labelledby="lab-title">
+      <header class="titlebar"><h2 id="lab-title">Laboratorio Cinético</h2></header>
+      <div class="lab pane">
+        <div class="screen">
+          <canvas id="field" title="Mueve para repeler. Mantén pulsado para atraer." aria-label="Tipografía cinética. Mueve el puntero para repeler las líneas o pulsa para atraerlas."></canvas>
+          <span id="fps"></span>
+          <div class="screen-tools">
+            <button id="pause" aria-label="Pausar animación"></button>
+            <button id="snapshot" title="Descargar fotograma PNG" aria-label="Descargar fotograma PNG"><svg aria-hidden="true"><use href="#i-camera"/></svg></button>
+          </div>
+        </div>
+        <form id="controls" autocomplete="off">
+          <div class="lab-row">
+            <label class="phrase"><span>Texto</span><input id="phrase" maxlength="32" value="KINETIK" spellcheck="false"></label>
+            <div id="modes" role="group" aria-label="Modo de movimiento">
+              <button type="button" aria-pressed="true">Campo</button>
+              <button type="button" aria-pressed="false">Ondas</button>
+              <button type="button" aria-pressed="false">Malla</button>
+            </div>
+            <button type="reset" class="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+          </div>
+          <div class="sliders">
+            <label>Amplitud<output for="amplitude"></output><input id="amplitude" type="range" value="65"></label>
+            <label>Densidad<output for="density"></output><input id="density" type="range" min="10" value="55"></label>
+            <label>Velocidad<output for="speed"></output><input id="speed" type="range" value="40" max="100"></label>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="window" id="terminal" aria-labelledby="term-title">
+      <header class="titlebar"><h2 id="term-title">Terminal del Estudio</h2></header>
+      <div class="shell pane">
+        <div id="console" tabindex="0" aria-label="Sesión de terminal">
+          <div id="history" role="log" aria-live="polite">
+            <div class="welcome">
+              <div><svg id="matrix" viewBox="0 0 41 7" aria-label="KINETIK" role="img"></svg><span>OS v1.0</span></div>
+              <p>Bienvenido a Kinetik Studio.<br>Escribe <strong>help</strong> para ver los comandos disponibles.</p>
+            </div>
+          </div>
+          <form id="prompt" autocomplete="off">
+            <label for="command">kinetik@studio:~$</label>
+            <input id="command" aria-label="Comando" autocorrect="off" spellcheck="false" autocapitalize="off" maxlength="256">
+            <button aria-label="Ejecutar comando"><svg aria-hidden="true"><use href="#i-enter"/></svg></button>
+          </form>
+        </div>
+        <div id="quick" role="group" aria-label="Comandos rápidos">
+          <button>help</button><button>projects</button><button>stack</button><button>theme</button><button>contact</button><button>clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="booking" aria-labelledby="brief-title" hidden>
+      <header class="titlebar"><h2 id="brief-title">Brief y Reserva</h2></header>
+      <div class="brief pane">
+        <form id="brief-form" novalidate>
+          <h3>Cuéntanos tu proyecto</h3>
+          <fieldset><legend>Alcance del proyecto</legend>
+            <div id="scopes">
+              <button type="button" aria-pressed="true">Identidad</button>
+              <button type="button" aria-pressed="false">Web</button>
+              <button type="button" aria-pressed="false">Producto digital</button>
+              <button type="button" aria-pressed="false">Motion</button>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <label>Plazo<select name="plazo" required><option value="">Elige un plazo</option><option>1 mes</option><option>2 a 3 meses</option><option>4 a 6 meses</option><option>Flexible</option></select></label>
+            <label>Presupuesto<select name="presupuesto" required><option value="">Elige un rango</option><option>Hasta 5.000 €</option><option>5.000 a 15.000 €</option><option>15.000 a 30.000 €</option><option>Más de 30.000 €</option><option>Por definir</option></select></label>
+          </div>
+          <label>Primera llamada · hora de Madrid (disponibilidad simulada)<select name="cita" id="slot"></select></label>
+          <div class="pair">
+            <label>Nombre<input name="nombre" autocomplete="name" required maxlength="90" placeholder="Tu nombre"></label>
+            <label>Correo electrónico<input name="correo" autocomplete="email" type="email" required maxlength="180" placeholder="tu@estudio.com"></label>
+          </div>
+          <label>Notas (opcional)<textarea name="notas" rows="3" maxlength="1500" placeholder="¿Qué quieres conseguir?"></textarea></label>
+          <p class="hint">El brief se prepara en tu dispositivo. No se envían datos ni se bloquea una cita.</p>
+          <p id="error" role="alert"></p>
+          <button class="primary">Confirmar brief<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div id="receipt" hidden tabindex="-1">
+          <h3>Brief confirmado</h3>
+          <p>Guarda la referencia y descarga tu copia. La cita propuesta sigue pendiente de confirmación con el estudio.</p>
+          <pre></pre>
+          <button id="save" class="primary">Descargar brief</button>
+          <button id="edit">Editar datos</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><svg aria-hidden="true"><use href="#i-crosshair"/></svg><span id="position">X 0000 &nbsp; Y 0000</span></span>
+    <span><svg aria-hidden="true"><use href="#i-globe"/></svg>Estocolmo / Madrid</span>
+  </footer>
+  <nav id="dock" aria-label="Lanzador">
+    <button class="palette-trigger" data-tip="Comandos" aria-label="Abrir comandos" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-command"/></svg></button>
+  </nav>
+  <dialog id="palette" aria-label="Paleta de comandos">
+    <div class="search">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="text" role="combobox" aria-label="Buscar comandos" placeholder="Buscar apps, proyectos, temas…" id="query" aria-expanded="true" aria-autocomplete="list" aria-controls="options" autocomplete="off" autofocus>
+      <button class="dismiss" aria-label="Cerrar comandos">Esc</button>
+    </div>
+    <div id="options" role="listbox" aria-label="Resultados"></div>
+    <p id="empty" hidden>No hay coincidencias. Prueba con «tema» o «lab».</p>
+  </dialog>
+  <dialog id="viewer" aria-label="Lámina ampliada">
+    <canvas></canvas>
+    <button class="dismiss" aria-label="Cerrar lámina"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

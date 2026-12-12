@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SYNTH-01 · Sintetizador polifónico de bolsillo | Tactile Labs</title>
+  <meta name="description" content="Toca el SYNTH-01 de Tactile Labs. Ocho voces, 16 pasos y 412 gramos de aluminio mecanizado. Reserva por 349 USD. Envíos en marzo de 2027.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23ff4d00'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23141517'/%3E%3Cpath stroke='%23ff4d00' stroke-width='3' d='M16 16l7-7'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" href="./assets/fonts/syne-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo" viewBox="0 0 184 30">
+      <path fill="currentColor" fill-rule="evenodd" d="M0 0h30v30H0zM15 4a11 11 0 1 0 0 22 11 11 0 1 0 0-22"/>
+      <path d="M15 15l7-7" stroke="currentColor" stroke-width="3.5"/>
+      <g fill="currentColor" fill-rule="evenodd" transform="translate(40 8)">
+        <path d="M0 0h12v3H8v11H4V3H0zM11 14l5-14h5l5 14h-4l-.8-2.6h-5.4L15 14zm5.7-5.5h3.6l-1.8-5.6zM40 5h-4c-.3-1.3-1.2-2.1-2.7-2.1-2 0-3.1 1.6-3.1 4.1s1.1 4.1 3.1 4.1c1.5 0 2.4-.8 2.7-2.2h4c-.4 3.4-2.9 5.4-6.7 5.4-4.6 0-7.2-3-7.2-7.3S28.7-.3 33.3-.3C37-.3 39.6 1.6 40 5zM41 0h12v3h-4v11h-4V3h-4zM55 0h4v14h-4zM62 0h4v11h6v3H62zM74 0h11v3h-7v2.5h6.5v3H78V11h7v3H74z"/>
+        <path d="M93 0h4v11h6v3H93zM104 14l5-14h5l5 14h-4l-.8-2.6h-5.4L108 14zm5.7-5.5h3.6l-1.8-5.6zM120 0h7q5 0 5 3.7 0 2.1-2.1 3 2.6.7 2.6 3.4 0 3.9-5.2 3.9H120zm4 2.8v2.8h2.5q1.7 0 1.7-1.4t-1.7-1.4zm0 5.5v2.9h2.9q1.7 0 1.7-1.5t-1.7-1.4z"/>
+        <path transform="translate(134 0) scale(.82 1)" d="M12 4h-4q0-1.4-2-1.4-1.8 0-1.8 1.2c0 2.2 8 1 8 6q0 4.5-6.1 4.5-6 0-6.1-4.7h4q.1 1.8 2.3 1.8 2 0 2-1.3c0-2.2-8-1.1-8-6q0-4.4 5.8-4.4Q12-.3 12 4z"/>
+      </g>
+    </symbol>
+    <symbol id="screw" viewBox="0 0 12 12">
+      <circle cx="6" cy="6" r="5.3" fill="#37393a" stroke="#090a0b"/>
+      <path d="M2.6 2.6a4.8 4.8 0 0 1 6.8 0" fill="none" stroke="#626365"/>
+      <path d="m3.6 3.6 4.8 4.8m-4.8 0 4.8-4.8" stroke="#0a0b0c" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="play-icon" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2.5v15L17 10z"/></symbol>
+    <symbol id="stop-icon" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3h14v14H3z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M10 2v15m-7-7 7 7 7-7"/></symbol>
+  </svg>
+
+  <header id="header">
+    <nav class="frame" aria-label="Principal">
+      <a class="brand" href="#inicio" aria-label="Tactile Labs, inicio"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+      <div class="links" id="menu">
+        <a href="#tocar">Tocar</a><a href="#especificaciones">Especificaciones</a><a href="#reservar">Reservar</a>
+      </div>
+      <a class="btn primary" href="#reservar">Reservar · 349 USD</a>
+      <button id="menu-toggle" aria-expanded="false" aria-label="Menú" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 8h20M2 16h20"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <section id="inicio" aria-labelledby="title">
+      <div class="stage">
+        <img class="photo" width="1344" height="756" alt="SYNTH-01 sobre pizarra oscura, con chasis de aluminio, pantalla de onda y encoders naranja, azul y plateados." loading="eager" fetchpriority="high" src="./assets/hero-synth.jpg">
+        <div class="frame intro">
+          <h1 id="title">SYNTH-01</h1>
+          <p>Polifonía de 8 voces en 412 gramos de aluminio.</p>
+          <div class="actions">
+            <a class="btn primary" href="#reservar">Reservar · 349 USD</a>
+            <a class="btn secondary" href="#synth">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4"/></svg>Tócalo aquí
+            </a>
+          </div>
+          <small>Envíos en marzo de 2027</small>
+        </div>
+        <div class="callouts">
+          <svg aria-hidden="true"></svg>
+          <span>OLED 2.4″ · 128×64 · osciloscopio en vivo</span>
+          <span>4 encoders de aluminio · 24 detents</span>
+          <span>16 teclas mecánicas · aftertouch</span>
+          <span>Chasis unibody 6061 · 18 mm</span>
+        </div>
+        <div class="frame stage-foot">
+          <button id="explore"><svg aria-hidden="true"><use href="#arrow"/></svg>Explorar el instrumento</button>
+          <button id="listen" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#play-icon"/></svg><span>Escuchar demo</span>
+            <svg class="sample" viewBox="0 0 99 28" aria-hidden="true">
+              <path stroke="currentColor" stroke-width="2" d="M1 12v4m4-7v10m4-13v16m4-19v22m4-17v12m4-10v8m4-12v16m4-21v26m4-21v16m4-14v12m4-9v6m4-5v4m4-7v10m4-14v18m4-21v24m4-19v14m4-11v8m4-10v12m4-15v18m4-16v14m4-10v6m4-8v10m4-9v8m4-7v6m4-5v4"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="tocar" aria-labelledby="play-title">
+      <h2 id="play-title">Tócalo antes de que exista.</h2>
+      <p>Usa las teclas de la pantalla o de tu computadora. Arrastra los controles para ajustar el sonido.</p>
+      <div id="synth" class="panel" role="group" aria-label="Sintetizador interactivo SYNTH-01">
+        <svg class="screw" aria-hidden="true"><use href="#screw"/></svg>
+        <svg class="screw" aria-hidden="true"><use href="#screw"/></svg>
+        <svg class="screw" aria-hidden="true"><use href="#screw"/></svg>
+        <svg class="screw" aria-hidden="true"><use href="#screw"/></svg>
+        <div class="top-row">
+          <div class="oled">
+            <canvas aria-label="Osciloscopio de la salida de audio"></canvas>
+            <div><span id="wave"></span><span id="note"></span><span id="tempo"></span></div>
+            <small id="power" role="status">Toca una tecla para encender el audio</small>
+          </div>
+          <div id="knobs"></div>
+        </div>
+        <div class="sequence">
+          <div class="transport">
+            <button id="play" class="btn primary" aria-label="Reproducir secuencia" aria-pressed="false" aria-keyshortcuts="Space"><svg aria-hidden="true"><use href="#play-icon"/></svg><span>Play</span></button>
+            <label class="speed"><input type="range" id="bpm" aria-label="Tempo en BPM" min="70" max="160" value="118"><output for="bpm"></output></label>
+            <div class="presets" role="group" aria-label="Patrones">
+              <button data-preset="0">Motorik <span>118</span></button>
+              <button data-preset="1">Acid <span>126</span></button>
+              <button data-preset="2">Lo-fi <span>84</span></button>
+            </div>
+            <button id="clear">Vaciar</button>
+          </div>
+          <div class="tracks" tabindex="0" role="group" aria-label="Secuenciador de 16 pasos"><div id="steps"></div></div>
+        </div>
+        <div class="keyboard-head">
+          <strong>SYNTH-01</strong>
+          <div class="octave"><button id="lower" aria-label="Bajar octava, Z"><svg aria-hidden="true"><use href="#arrow"/></svg>Z</button><output id="octave">Octava 4</output><button id="higher" aria-label="Subir octava, X">X<svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div class="keyboard" role="group" aria-label="Teclado cromático"></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="especificaciones" aria-labelledby="spec-title">
+      <h2 id="spec-title">Especificaciones</h2>
+      <div class="sheet">
+        <table aria-label="Ficha técnica del SYNTH-01">
+          <tbody>
+            <tr><th scope="row">Motor de voz</th><td>Síntesis sustractiva con envolvente ADSR</td></tr>
+            <tr><th scope="row">Polifonía</th><td>8 voces</td></tr>
+            <tr><th scope="row">Osciladores</th><td>2 por voz · Sierra, cuadrada, triángulo y seno</td></tr>
+            <tr><th scope="row">Filtro</th><td>Paso bajo resonante · 40 Hz a 12 kHz</td></tr>
+            <tr><th scope="row">Efectos</th><td>Delay sincronizado y reverb estéreo</td></tr>
+            <tr><th scope="row">Secuenciador</th><td>16 pasos · 3 carriles · 70–160 BPM</td></tr>
+            <tr><th scope="row">Pantalla</th><td>OLED de 2.4″ · 128 × 64 px</td></tr>
+            <tr><th scope="row">Teclas</th><td>16 mecánicas con aftertouch</td></tr>
+            <tr><th scope="row">Conectividad</th><td>USB-C audio/MIDI, salida de 3.5 mm, MIDI TRS</td></tr>
+            <tr><th scope="row">Batería</th><td>14 h · Carga por USB-C</td></tr>
+            <tr><th scope="row">Dimensiones</th><td>186 × 112 × 18 mm</td></tr>
+            <tr><th scope="row">Peso</th><td>412 g</td></tr>
+            <tr><th scope="row">Materiales</th><td>Aluminio 6061 anodizado y encoders mecanizados</td></tr>
+          </tbody>
+        </table>
+        <svg class="drawing" viewBox="0 0 480 400" role="img" aria-label="Plano superior y perfil del SYNTH-01, de 186 por 112 por 18 milímetros">
+          <defs>
+            <marker id="tip" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse"><path d="M0 0 8 3 0 6z" fill="#141517"/></marker>
+            <g id="dial"><circle r="19"/><circle r="16"/><path stroke-width="2" d="M0-16v8"/></g>
+            <g id="pad"><rect width="38" height="38" rx="3"/><rect x="2" y="2" width="34" height="33" rx="2"/></g>
+            <g id="pads"><use href="#pad"/><use href="#pad" x="43"/><use href="#pad" x="86"/><use href="#pad" x="129"/></g>
+            <g id="row"><use href="#pads"/><use href="#pads" x="172"/></g>
+            <g id="four-steps"><rect width="16" height="16" rx="1"/><rect x="21" width="16" height="16" rx="1"/><rect x="42" width="16" height="16" rx="1"/><rect x="63" width="16" height="16" rx="1"/></g>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M22 57V12m372 45V12M400 64h64M400 288h64M400 337h64M400 373h64"/>
+            <path marker-start="url(#tip)" marker-end="url(#tip)" d="M22 26H394M425 64V288M425 337v36"/>
+            <rect x="22" y="64" width="372" height="224" rx="9" stroke-width="1.6"/>
+            <rect x="25" y="67" width="366" height="218" rx="7"/>
+            <circle cx="32" cy="74" r="3"/><circle cx="384" cy="74" r="3"/><circle cx="32" cy="278" r="3"/><circle cx="384" cy="278" r="3"/>
+            <rect x="38" y="80" width="146" height="59" rx="3"/><rect x="44" y="86" width="134" height="47" rx="1"/>
+            <path d="M49 111c15 0 16-17 31-17s16 31 31 31 16-31 31-31 16 17 31 17"/>
+            <use href="#dial" x="211" y="109"/><use href="#dial" x="260" y="109"/><use href="#dial" x="309" y="109"/><use href="#dial" x="358" y="109"/>
+            <use href="#four-steps" x="38" y="158"/><use href="#four-steps" x="125" y="158"/><use href="#four-steps" x="212" y="158"/><use href="#four-steps" x="299" y="158"/>
+            <use href="#row" x="38" y="192"/><use href="#row" x="38" y="235"/>
+            <rect x="22" y="337" width="372" height="36" rx="3" stroke-width="1.6"/>
+            <path d="M22 344h372m-372 22h372M38 337v-6h146v6m8 0v-16h38v16m11 0v-16h38v16m11 0v-16h38v16m11 0v-16h38v16"/>
+          </g>
+          <g text-anchor="middle" fill="currentColor"><text x="208" y="18">186 mm</text><text transform="translate(449 176)rotate(-90)">112 mm</text><text transform="translate(449 355)rotate(-90)">18 mm</text></g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="reservar" class="section" aria-labelledby="reserve-title">
+      <div class="wrap order">
+        <div>
+          <h2 id="reserve-title">Reserva tu <br>SYNTH-01</h2>
+          <p>Envíos en marzo de 2027</p>
+          <dl>
+            <div><dt>Precio por unidad</dt><dd>349 USD</dd></div>
+            <div><dt>Precio total</dt><dd id="total" aria-live="polite">349 USD</dd></div>
+            <div><dt>Depósito reembolsable</dt><dd id="deposit">49 USD</dd></div>
+          </dl>
+        </div>
+        <form novalidate>
+          <fieldset>
+            <legend>Acabado</legend>
+            <div class="finishes">
+              <label><input type="radio" name="finish" value="Aluminio natural" checked><span></span>Aluminio natural</label>
+              <label><input type="radio" name="finish" value="Negro anodizado"><span></span>Negro anodizado</label>
+            </div>
+          </fieldset>
+          <div class="quantity"><span id="quantity-label">Cantidad</span><div role="group" aria-labelledby="quantity-label">
+            <button type="button" id="less" aria-label="Quitar una unidad" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" d="M3 10h14"/></svg></button>
+            <output id="count">1</output>
+            <button type="button" id="more" aria-label="Añadir una unidad"><svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" d="M3 10h14M10 3v14"/></svg></button>
+          </div></div>
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" autocomplete="email" placeholder="nombre@ejemplo.com" aria-describedby="error" required>
+          <p id="error" role="alert"></p>
+          <button class="btn primary" type="submit">Reservar con 49 USD de depósito</button>
+          <small>Demo de reserva. No se realizan cobros ni se envían datos.</small>
+        </form>
+        <div class="success" role="status" tabindex="-1" hidden>
+          <h3>Reserva simulada</h3><p id="code"></p><p id="summary"></p>
+          <p>No se realizó ningún cobro ni se guardó tu correo.</p>
+          <button class="btn secondary" id="again">Simular otra reserva</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="frame">
+      <a class="brand" href="#inicio" aria-label="Tactile Labs, inicio"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+      <p>Diseñado y mecanizado en Valparaíso.</p>
+      <a href="#tocar">Tocar</a><a href="#especificaciones">Especificaciones</a><a href="#reservar">Reservar</a>
+    </div>
+  </footer>
+</body>
+</html>

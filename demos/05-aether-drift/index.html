@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1020">
+  <title>Aether Drift · Vuelo solar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ff5a36' d='M0 39 32 5 47 39 29 30 32 35 17 35 32 18 8 39Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="shard" viewBox="0 0 24 24">
+      <path d="m13 0 7 10-9 14-7-10Z" fill="#ffb12d" stroke="none"/>
+      <path d="m13 0-2 12-7 2Z" fill="#fff3b7" stroke="none"/><path d="m13 0 7 10-9 2Z" fill="#ffdb60" stroke="none"/>
+      <path d="m11 12 9-2-9 14Z" fill="#fb8122" stroke="none"/>
+    </symbol>
+    <symbol id="garage" viewBox="0 0 24 24"><path d="M2 21V8l10-5 10 5v13h-4V10H6v11Z M6 14h12M6 18h12"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 1 5 5m0-5-5 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.7 4l12 7q1.7 1 0 2l-12 7Q6 21 6 19.2Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+    <symbol id="touch" viewBox="0 0 24 24"><path d="M9 14V6a1.7 1.7 0 0 1 3.4 0v5l1-.7q1.5-1 2.5 1 2-1 3 1 2.6-.5 2.6 2l-1.6 7h-10l-5-7a1.6 1.6 0 0 1 2.2-2.2Zm-5-4a7 7 0 1 1 13.5-3"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 1 3 14h7L8 23l13-14h-8Z"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6l1 8q2 5 8 8 6-3 8-8l1-8Z"/></symbol>
+  </svg>
+  <main>
+    <section id="game" data-mode="title" aria-label="Aether Drift">
+      <canvas id="world" aria-label="Vuelo por el cañón. Cruza los anillos y evita los cristales." aria-describedby="controls"></canvas>
+      <header>
+        <div class="group">
+          <svg class="mark" viewBox="0 0 62 40" aria-hidden="true">
+            <path fill="currentColor" stroke="none" d="M0 36 33 3h10L11 36Zm17 0L44 8l15 28H47l-5-11-10 11ZM2 24l12-12h6L8 24Z"/>
+          </svg>
+          <div class="balance" title="Fragmentos solares"><svg aria-hidden="true"><use href="#shard"/></svg><span class="sr-only">Fragmentos solares</span><span id="wallet">0</span></div>
+        </div>
+        <div class="group actions">
+          <button class="glass hangar" data-upgrade="open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#garage"/></svg>Hangar</button>
+          <button class="glass circle" id="mute" aria-label="Silenciar sonido"><svg aria-hidden="true"><use href="#sound"/></svg></button>
+          <button class="glass circle" id="fullscreen" aria-label="Pantalla completa"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+          <button class="glass circle" id="pause-btn" aria-label="Pausar vuelo" hidden><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        </div>
+      </header>
+      <div id="intro">
+        <h1><span>AETHER</span> <span>DRIFT<i aria-hidden="true"></i></span></h1>
+        <div class="launch">
+          <button class="primary" id="start-btn"><svg aria-hidden="true"><use href="#play"/></svg>Iniciar vuelo</button>
+          <button class="pilot" role="switch" aria-checked="false"><span></span>Piloto automático</button>
+        </div>
+        <div class="foot">
+          <div class="hints">
+            <span class="keys"><kbd><svg aria-hidden="true"><use href="#up"/></svg></kbd><kbd><svg class="flip" aria-hidden="true"><use href="#up"/></svg></kbd>Altitud</span>
+            <span class="keys"><kbd>Espacio</kbd>Boost</span>
+            <span class="pointer"><svg aria-hidden="true"><use href="#mouse"/></svg>Arrastra para volar<span class="dot"></span>Clic para boost</span>
+            <span class="finger"><svg aria-hidden="true"><use href="#touch"/></svg>Arrastra para volar<span class="dot"></span>Toca para boost</span>
+          </div>
+          <a href="#manual">Top 5 y controles<svg aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+      </div>
+      <div id="hud" hidden>
+        <div class="points"><span id="points">000000</span><span id="combo">×1</span></div>
+        <div class="distance"><span id="meters">0</span> m <span id="armor"><svg aria-hidden="true"><use href="#shield"/></svg><span id="lives">0</span></span></div>
+        <div class="power"><svg aria-hidden="true"><use href="#bolt"/></svg><meter id="energy" min="0" max="100" value="100" aria-label="Energía de boost"></meter></div>
+        <span id="automatic" hidden>Piloto automático</span>
+      </div>
+      <section class="overlay" id="paused" hidden aria-labelledby="pause-title">
+        <h2 id="pause-title">En pausa</h2>
+        <button class="primary" id="resume"><svg aria-hidden="true"><use href="#play"/></svg>Reanudar</button>
+        <button class="pilot" role="switch" aria-checked="false"><span></span>Piloto automático</button>
+        <button class="glass" data-upgrade="open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#garage"/></svg>Hangar</button>
+        <button class="back">Volver al inicio</button>
+      </section>
+      <section class="overlay" id="over" hidden aria-labelledby="end-title">
+        <h2 id="end-title">Fin del vuelo</h2>
+        <div class="results"><span>Puntaje<b id="final-score"></b></span><span>Mejor puntaje<b id="best"></b></span></div>
+        <form id="record">
+          <label for="initials">Tus iniciales para el Top 5</label>
+          <div class="group">
+            <input type="text" id="initials" placeholder="AAA" maxlength="3" required pattern="[A-ZÁÉÍÓÚÜÑ]{3}" autocomplete="off" autocapitalize="characters" spellcheck="false" title="Escribe tres letras">
+            <button class="glass" id="save" disabled>Guardar</button>
+          </div>
+        </form>
+        <p id="record-status" role="status"></p>
+        <div class="group again">
+          <button class="primary" id="retry"><svg aria-hidden="true"><use href="#play"/></svg>Volar de nuevo</button>
+          <button class="glass" data-upgrade="open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#garage"/></svg>Hangar</button>
+        </div>
+        <button class="back">Volver al inicio</button>
+      </section>
+      <dialog id="hangar" aria-labelledby="hangar-title">
+        <div class="drawer-head"><h2 id="hangar-title">Hangar</h2><button id="close-btn" class="glass circle" aria-label="Cerrar hangar" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+        <div class="balance"><svg aria-hidden="true"><use href="#shard"/></svg><span id="funds"></span> fragmentos solares</div>
+        <div id="upgrades"></div>
+        <p id="purchase" role="status"></p>
+      </dialog>
+    </section>
+    <section id="manual" aria-label="Clasificación y guía de vuelo">
+      <div>
+        <h2>Top 5</h2>
+        <table aria-label="Mejores vuelos locales">
+          <thead><tr><th>Puesto</th><th>Piloto</th><th>Puntaje</th></tr></thead>
+          <tbody id="rankings"></tbody>
+        </table>
+        <p id="empty">Guarda tus iniciales al terminar un vuelo para inaugurar la clasificación.</p>
+      </div>
+      <div id="controls">
+        <h2>Controles</h2>
+        <table aria-label="Controles de vuelo">
+          <tbody>
+            <tr><th>Subir y bajar</th><td>W / S <span>o</span> ↑ / ↓</td></tr>
+            <tr><th>Ajustar empuje</th><td>A / D <span>o</span> ← / →</td></tr>
+            <tr><th>Boost</th><td>Espacio</td></tr>
+            <tr><th>Pausar o reanudar</th><td>P <span>o</span> Esc</td></tr>
+            <tr><th>Ratón o pantalla táctil</th><td>Arrastra para volar<br>Clic o toque para boost</td></tr>
+          </tbody>
+        </table>
+        <p>Suelta el boost para recuperar energía. Recoge los rombos dorados y canjéalos por mejoras en el hangar.</p>
+      </div>
+      <div class="combo-guide">
+        <h2>Combos</h2>
+        <p>Cruza el centro de cada anillo de Éter para multiplicar sus 100 puntos. Cada acierto consecutivo sube el multiplicador a <strong>×2, ×4, ×6 y ×8</strong>. Si dejas pasar un anillo, vuelves a ×1. Esquiva las espiras de cristal. Sin escudo, un golpe termina el vuelo.</p>
+      </div>
+      <a href="#game"><svg aria-hidden="true"><use href="#up"/></svg>Volver al juego</a>
+    </section>
+  </main>
+</body>
+</html>

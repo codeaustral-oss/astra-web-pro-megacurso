@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa Brava — Arquitectura en Valparaíso, Chile</title>
+  <meta name="description" content="Estudio de arquitectura residencial en la costa de Valparaíso, Chile. Explore la casa del acantilado, sus planos y el proceso de un encargo privado.">
+  <meta name="theme-color" content="#161614">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23161614'/%3E%3Cpath fill='none' stroke='%23EAE6DF' stroke-width='2' d='M5 32V14L25 7v19M11 32V19l23-8v19H19V16'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <pattern id="hatching" width="8" height="8" patternUnits="userSpaceOnUse">
+        <path d="M0 8 8 0" stroke="#8c6d46" stroke-width="1" opacity=".55"/>
+      </pattern>
+      <pattern id="concrete" stroke="#d9d3c8" fill="none" width="19" height="15" patternUnits="userSpaceOnUse">
+        <path d="M2 2l4 1-3 3Z M13 9l2 3h-4Z M16 1h1M1 11h1M8 8h1" stroke-width=".75"/>
+      </pattern>
+      <pattern id="treads" stroke="#b9b2a6" width="10" height="35" patternUnits="userSpaceOnUse">
+        <path d="M5 0v35"/>
+      </pattern>
+    </defs>
+    <symbol id="marca" viewBox="0 0 40 36">
+      <path d="M2 34V11L26 2v28M9 34V17L37 6.5V33H18V13.625M2 34h7M18 26l8 4"/>
+    </symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4 20 19 5M6 5h13v13"/></symbol>
+    <symbol id="flecha" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+    <symbol id="cerrar" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="mira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 0v8m0 8v8M0 12h8m8 0h8"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="plano" viewBox="0 0 24 24"><path d="M11 21H3V3h18v18h-6M3 11h5m4 0h9m-6 0V3M8 11v5"/></symbol>
+  </svg>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="header">
+    <div class="wrap head-row">
+      <a class="brand" href="#inicio"><svg class="icon" aria-hidden="true"><use href="#marca"/></svg>Casa Brava</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">
+        <span>Menú</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8h22M1 16h22"/></svg>
+      </button>
+      <nav id="nav" aria-label="Principal">
+        <a href="#obra">Obra</a><a href="#planos">Planos</a><a href="#patio">Patio</a><a href="#encargo">Encargo</a>
+        <button class="button dark" data-request>Solicitar encargo <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+      </nav>
+      <button class="button outline" data-request>Solicitar encargo <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <img class="photo landscape" src="./assets/hero-arch.jpg" width="1344" height="756" fetchpriority="high" alt="Casa de hormigón en voladizo sobre la costa rocosa de Valparaíso. Al anochecer, la luz interior se refleja en el agua.">
+      <div class="veil"></div>
+      <div class="axes wrap" aria-hidden="true">
+        <div class="grid-lines"></div>
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div class="telemetry data" aria-hidden="true">
+        <div class="cantilever">
+          <span>VOLADIZO <b id="span-value">9.60</b> m</span>
+          <svg viewBox="0 0 60 60"><path d="M0 0 56 56"/><circle cx="56" cy="56" r="3"/></svg>
+        </div>
+        <div class="ruler"><span>ELEV. +<b id="elevation">42.80</b> m</span></div>
+        <div class="compass">
+          <svg viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="40" stroke-dasharray="1 4.236"/>
+            <circle cx="52" cy="52" r="32"/>
+            <path d="M52 16v11m0 50v15M8 52h19m50 0h19"/>
+            <text x="52" y="10">N</text>
+            <g id="needle"><path d="M52 23 57 52 52 81 47 52Z"/><path d="M52 23 57 52H47Z" fill="currentColor"/></g>
+          </svg>
+          <span>AZIMUT <b id="azimuth">284</b>°</span>
+        </div>
+      </div>
+      <div class="wrap hero-content">
+        <h1 id="titulo">Hormigón que<br> escucha <em>al Pacífico.</em></h1>
+        <p>Arquitectura residencial en la costa de Valparaíso, Chile.</p>
+        <div class="actions">
+          <button class="button primary" data-request>Solicitar encargo <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+          <a class="plan-link" href="#planos"><svg class="icon" aria-hidden="true"><use href="#plano"/></svg>Ver planos</a>
+        </div>
+      </div>
+      <div class="wrap hero-foot">
+        <span class="coordinates data"><svg class="icon" aria-hidden="true"><use href="#mira"/></svg>33°02′47″S &nbsp;71°37′11″W</span>
+        <a href="#obra">Desplazar <svg class="icon" viewBox="0 0 20 32" aria-hidden="true"><path d="M10 1v29m-8-8 8 8 8-8"/></svg></a>
+      </div>
+    </section>
+
+    <section id="obra" class="wrap paper grid-lines" aria-labelledby="obra-title">
+      <div class="story">
+        <h2 id="obra-title">Habitar <em>el borde.</em></h2>
+        <p>En Casa Brava proyectamos viviendas en la costa de Valparaíso. En esta ladera, la primera decisión fue dejar la roca intacta bajo la sala de estar.</p>
+        <p>Dos muros anclados al cerro sostienen una losa que avanza casi diez metros hacia el mar. Al otro lado de la casa, un patio recoge el sol de la mañana y protege del viento sur.</p>
+      </div>
+      <dl class="schedule">
+        <div><dt>Superficie construida</dt><dd class="data">412 m²</dd></div>
+        <div><dt>Voladizo</dt><dd class="data">9,60 m</dd></div>
+        <div><dt>Hormigón visto</dt><dd>Encofrado de pino</dd></div>
+        <div><dt>Año</dt><dd class="data">2026</dd></div>
+      </dl>
+    </section>
+
+    <section id="planos" class="plans" aria-labelledby="plans-title">
+      <div class="wrap">
+        <div class="plans-head">
+          <h2 id="plans-title">Planos de <em>la casa.</em></h2>
+          <div role="tablist" aria-label="Vistas de la casa">
+            <button role="tab" id="tab-baja" data-floor="planta-baja" aria-controls="planta-baja" aria-selected="true">Planta Baja</button>
+            <button role="tab" id="tab-nivel" data-floor="nivel-acantilado" aria-controls="nivel-acantilado" aria-selected="false" tabindex="-1">Nivel Acantilado</button>
+            <button role="tab" id="tab-corte" data-floor="corte-solar" aria-controls="corte-solar" aria-selected="false" tabindex="-1">Corte Solar</button>
+          </div>
+        </div>
+        <div class="drawing-board">
+          <div class="drawings">
+            <div id="planta-baja" role="tabpanel" aria-labelledby="tab-baja"></div>
+            <div id="nivel-acantilado" role="tabpanel" aria-labelledby="tab-nivel" hidden></div>
+            <div id="corte-solar" role="tabpanel" aria-labelledby="tab-corte" hidden>
+              <div class="seasons" role="group" aria-label="Posición solar al mediodía">
+                <button aria-pressed="true" data-angle="33.5">Solsticio Invierno</button>
+                <button aria-pressed="false" data-angle="57">Equinoccio</button>
+                <button aria-pressed="false" data-angle="80.4">Solsticio Verano</button>
+              </div>
+            </div>
+            <p class="guide">Selecciona un espacio para ver sus medidas y su exposición al sol.</p>
+          </div>
+          <aside class="room-info" aria-label="Ficha del espacio" aria-live="polite" aria-atomic="true">
+            <h3 id="room-name"></h3>
+            <p class="data" id="dimensions"></p>
+            <dl>
+              <div><dt>Sol directo estimado</dt><dd class="data" id="light"></dd></div>
+              <div><dt>Materiales</dt><dd id="materials"></dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="patio" id="patio" aria-label="Patio interior">
+      <div class="curtain">
+        <img class="photo olive" src="./assets/courtyard.jpg" width="1344" height="756" loading="lazy" alt="Un olivo y un estanque negro en el patio de travertino, entre muros de hormigón iluminados por el sol.">
+        <blockquote class="wrap">«En el patio, la sombra del olivo <em>marca las horas.»</em></blockquote>
+      </div>
+    </section>
+    <section id="encargo" class="wrap paper grid-lines" aria-labelledby="process-title">
+      <div class="process-head">
+        <h2 id="process-title">El <em>encargo.</em></h2>
+        <button class="button dark" data-request>Solicitar encargo <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+      </div>
+      <ol class="timeline">
+        <li><h3>Lectura del sitio</h3><p>Recorremos el terreno contigo. Trazamos los accesos, las vistas y el recorrido del sol.</p></li>
+        <li><h3>Anteproyecto</h3><p>Comparamos alternativas en planta y maqueta. Acordamos la distribución, la superficie y una primera estimación de costos.</p></li>
+        <li><h3>Proyecto ejecutivo</h3><p>Coordinamos estructura e instalaciones. Entregamos los planos de detalle y las especificaciones para cotizar la obra.</p></li>
+        <li><h3>Obra</h3><p>Visitamos la construcción, revisamos las muestras de hormigón y acompañamos la entrega de la casa.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#inicio"><svg class="icon" aria-hidden="true"><use href="#marca"/></svg>Casa Brava</a>
+      <p>Valparaíso, Chile <span class="data">33°02′47″S &nbsp;71°37′11″W</span></p>
+      <a href="mailto:estudio@casabrava.cl">estudio@casabrava.cl <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-body">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Encargo <em>privado.</em></h2>
+        <button class="close" aria-label="Cerrar formulario" data-close><svg class="icon" aria-hidden="true"><use href="#cerrar"/></svg></button>
+      </div>
+      <form novalidate>
+        <p>Cuéntanos dónde imaginas tu casa. Los campos marcados como opcionales pueden quedar en blanco.</p>
+        <fieldset>
+          <label>Nombre
+            <input name="nombre" autocomplete="name" required maxlength="100" autofocus>
+          </label>
+          <label>Correo electrónico
+            <input name="correo" type="email" autocomplete="email" required maxlength="254">
+          </label>
+          <label class="wide">Ubicación del terreno
+            <input name="ubicacion" required placeholder="Localidad, región o país" maxlength="160">
+          </label>
+          <label>Superficie aproximada
+            <select name="superficie" required>
+              <option value="">Seleccionar</option><option>Menos de 200 m²</option><option>200 a 400 m²</option><option>Más de 400 m²</option><option>Por definir</option>
+            </select>
+          </label>
+          <label>Presupuesto en USD
+            <select name="presupuesto" required>
+              <option value="">Seleccionar</option><option>Menos de 500.000</option><option>500.000 a 1.000.000</option><option>Más de 1.000.000</option><option>Por definir</option>
+            </select>
+          </label>
+          <label class="wide">Plazo para iniciar el proyecto
+            <select name="plazo" required>
+              <option value="">Seleccionar</option><option>En los próximos 6 meses</option><option>Entre 6 y 12 meses</option><option>En más de un año</option><option>Por definir</option>
+            </select>
+          </label>
+          <label class="wide">Mensaje (opcional)
+            <textarea name="mensaje" rows="3" maxlength="2000" placeholder="¿Cómo te gustaría habitar la casa?"></textarea>
+          </label>
+        </fieldset>
+        <button class="button dark" type="submit"><span aria-live="polite">Enviar solicitud</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+        <small>Simulación privada. Los datos permanecen en este dispositivo.</small>
+      </form>
+      <div class="confirmation" hidden>
+        <h3 tabindex="-1">Solicitud registrada</h3>
+        <p>Tu número de expediente es <strong class="data"></strong></p>
+        <p>Este expediente es una simulación. El estudio no ha recibido tus datos.</p>
+        <button class="button dark" data-close>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

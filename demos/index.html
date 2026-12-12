@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aulas de IA — Megacurso Diseño Web y Productos Pro con GPT-6.3 Astra High</title>
+  <meta name="description" content="Explora los 10 proyectos web interactivos del Megacurso Diseño Web y Productos Pro de Aulas de IA construidos con GPT-6.3 Astra High e impeccable.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0C10'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23E8A838' stroke-width='2'/%3E%3Cpath d='M9.5 22.5L16 8.5L22.5 22.5' fill='none' stroke='%23F3F0E8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.2 17.8H19.8' stroke='%23E8A838' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0C10;
+      --surface: #11141B;
+      --surface-hover: #171B24;
+      --ink: #F3F0E8;
+      --ink-secondary: #B9B6AE;
+      --ink-muted: #84837D;
+      --accent: #E8A838;
+      --accent-ink: #0A0C10;
+      --persuade: #E8A838;
+      --operate: #5FA8FF;
+      --experience: #C4E25B;
+      --border: rgba(243, 240, 232, 0.11);
+      --border-strong: rgba(243, 240, 232, 0.24);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 82% -10%, rgba(232, 168, 56, 0.08), transparent 60%),
+        radial-gradient(900px 520px at 10% 18%, rgba(95, 168, 255, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(243, 240, 232, 0.18);
+      border: 2px solid var(--bg);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(243, 240, 232, 0.32);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 12, 16, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 180ms var(--ease-out), background 180ms var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      background: rgba(243, 240, 232, 0.06);
+    }
+
+    .btn-repo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-repo:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: end;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.35rem, 4.9vw, 4.35rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .masthead h1 .title-accent {
+      color: var(--accent);
+    }
+
+    .masthead-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .masthead-lead {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+    }
+
+    .masthead-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Filter Console */
+    .controls-section {
+      padding: 28px 0 24px;
+      position: sticky;
+      top: 68px;
+      z-index: 30;
+      background: rgba(10, 12, 16, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .filter-groups {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 24px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      transition: all 180ms var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .controls-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      padding: 4px 6px;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .reset-link[hidden] {
+      display: none;
+    }
+
+    /* Exhibition Gallery */
+    .gallery-section {
+      padding: 44px 0 72px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .demo-entry {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 240ms var(--ease-out), transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+    }
+
+    .demo-entry:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
+    }
+
+    .demo-entry[hidden] {
+      display: none;
+    }
+
+    .demo-plate {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9.5;
+      overflow: hidden;
+      background: #0D1017;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 520ms var(--ease-out);
+    }
+
+    .demo-plate img.ui-shot {
+      object-position: top center;
+    }
+
+    .demo-entry:hover .demo-plate img {
+      transform: scale(1.045);
+    }
+
+    .plate-overlay {
+      position: absolute;
+      inset: 14px 16px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .lesson-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(10, 12, 16, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(243, 240, 232, 0.18);
+      color: var(--ink);
+    }
+
+    .mode-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .mode-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(10, 12, 16, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(243, 240, 232, 0.16);
+    }
+
+    .mode-badge[data-mode="Persuade"] {
+      color: var(--persuade);
+      border-color: rgba(232, 168, 56, 0.42);
+    }
+    .mode-badge[data-mode="Operate"] {
+      color: var(--operate);
+      border-color: rgba(95, 168, 255, 0.42);
+    }
+    .mode-badge[data-mode="Experience"] {
+      color: var(--experience);
+      border-color: rgba(196, 226, 91, 0.42);
+    }
+
+    .demo-body {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .demo-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .demo-title {
+      margin: 0;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.42rem;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+
+    .demo-industry {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .demo-desc {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      line-height: 1.56;
+    }
+
+    .demo-craft {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .craft-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: rgba(243, 240, 232, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .demo-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 0.87rem;
+      transition: transform 180ms var(--ease-out), filter 180ms var(--ease-out);
+    }
+
+    .btn-live:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .link-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      transition: color 180ms var(--ease-out), background 180ms var(--ease-out);
+    }
+
+    .link-code:hover {
+      color: var(--ink);
+      background: rgba(243, 240, 232, 0.06);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 56px 24px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink-secondary);
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    /* Quickstart & Skills Band */
+    .toolkit-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .toolkit-section h2 {
+      margin: 0 0 14px;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .toolkit-copy {
+      margin: 0 0 24px;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .toolkit-copy code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(243, 240, 232, 0.08);
+      color: var(--ink);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .skill-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .skill-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .skill-desc {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .terminal-card {
+      background: #07090D;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .copy-cmd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink);
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .copy-cmd-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .terminal-code {
+      margin: 0;
+      padding: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #DDD9CF;
+      overflow-x: auto;
+    }
+
+    .terminal-code .c-muted {
+      color: #777A84;
+    }
+    .terminal-code .c-cmd {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      color: var(--ink-secondary);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 4px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration-color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .masthead-grid,
+      .toolkit-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 18px;
+      }
+      .topbar-inner {
+        height: 60px;
+      }
+      .brand-sep,
+      .brand-sub,
+      .nav-link {
+        display: none;
+      }
+      .controls-section {
+        top: 60px;
+        padding: 18px 0 16px;
+      }
+      .masthead {
+        padding: 38px 0 28px;
+      }
+      .demo-body {
+        padding: 18px;
+      }
+      .demo-head {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .demo-actions {
+        flex-wrap: nowrap;
+      }
+      .btn-live {
+        padding: 9px 13px;
+        font-size: 0.83rem;
+        white-space: nowrap;
+      }
+      .link-code {
+        white-space: nowrap;
+        font-size: 0.76rem;
+        padding: 8px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Aulas de IA — Megacurso Showcase">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="7" stroke="#E8A838" stroke-width="1.8"/>
+          <path d="M9.5 22.5L16 8.5L22.5 22.5" stroke="#F3F0E8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.2 17.8H19.8" stroke="#E8A838" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Aulas de IA</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-sub">GPT-6.3 Astra High</span>
+      </a>
+      <nav class="topbar-actions" aria-label="Navegación principal">
+        <a class="nav-link" href="#demos">10 Demos</a>
+        <a class="nav-link" href="#skills">Skills y CLI</a>
+        <a class="btn-repo" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub Repo</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <h1>Diseño Web y Productos Pro con <span class="title-accent">GPT-6.3 Astra High</span></h1>
+        <div class="masthead-side">
+          <p class="masthead-lead">
+            Diez experiencias web completas construidas de principio a fin con arquitectura limpia, dirección de arte <strong>impeccable</strong>, parallax multicapa, Canvas a 60 fps y WebAudio — listas para abrir, inspeccionar y clonar.
+          </p>
+          <div class="masthead-specs">
+            <span class="spec-item"><span class="spec-dot" aria-hidden="true"></span>10 Clases · ES &amp; PT-BR</span>
+            <span class="spec-item"><span class="spec-dot" aria-hidden="true"></span>Zero Dependencies</span>
+            <span class="spec-item"><span class="spec-dot" aria-hidden="true"></span>Skills incluidos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-section" aria-label="Filtros de proyectos">
+      <div class="container controls-row">
+        <div class="filter-groups">
+          <div class="filter-group" role="group" aria-label="Filtrar por modo de superficie">
+            <span class="filter-label">Modo</span>
+            <button class="filter-btn" type="button" data-filter-mode="all" aria-pressed="true">Todos</button>
+            <button class="filter-btn" type="button" data-filter-mode="Persuade" aria-pressed="false">Persuade</button>
+            <button class="filter-btn" type="button" data-filter-mode="Operate" aria-pressed="false">Operate</button>
+            <button class="filter-btn" type="button" data-filter-mode="Experience" aria-pressed="false">Experience</button>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filtrar por industria">
+            <span class="filter-label">Industria</span>
+            <button class="filter-btn" type="button" data-filter-industry="all" aria-pressed="true">Todas</button>
+            <button class="filter-btn" type="button" data-filter-industry="arquitectura" aria-pressed="false">Arquitectura</button>
+            <button class="filter-btn" type="button" data-filter-industry="sistemas" aria-pressed="false">Fintech / Bio</button>
+            <button class="filter-btn" type="button" data-filter-industry="creativo" aria-pressed="false">Audio / Gaming / OS</button>
+            <button class="filter-btn" type="button" data-filter-industry="cultura" aria-pressed="false">Cultura / Drop</button>
+          </div>
+        </div>
+        <div class="controls-meta">
+          <span id="visible-count">10 de 10 demos</span>
+          <button id="reset-filters" class="reset-link" type="button" hidden>Restablecer</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos" class="gallery-section" aria-label="Catálogo de los 10 demos">
+      <div class="container">
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- 01 Casa Brava -->
+          <article class="demo-entry" data-modes="Persuade Experience" data-industry="arquitectura">
+            <a class="demo-plate" href="./01-casa-brava/index.html">
+              <img src="./01-casa-brava/assets/hero-arch.jpg" alt="Casa Brava — Arquitectura brutalista residencial en hormigón y piedra" loading="eager">
+              <div class="plate-overlay">
+                <span class="lesson-index">01</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Persuade">Persuade</span>
+                  <span class="mode-badge" data-mode="Experience">Experience</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Casa Brava</h2>
+                <span class="demo-industry">Arquitectura de Lujo</span>
+              </div>
+              <p class="demo-desc">Estudio brutalista con narrativa espacial, parallax multicapa de hormigón y luz natural, visor de planos y dossier interactivo de obras.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">Parallax Espacial</span>
+                <span class="craft-chip">Editorial Brutalista</span>
+                <span class="craft-chip">Visor de Proyectos</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./01-casa-brava/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/01-casa-brava" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Kuroshio Omakase -->
+          <article class="demo-entry" data-modes="Persuade Experience" data-industry="cultura">
+            <a class="demo-plate" href="./02-kuroshio-omakase/index.html">
+              <img src="./02-kuroshio-omakase/assets/hero-omakase.jpg" alt="Kuroshio Omakase — Barra japonesa Michelin en ciprés hinoki" loading="eager">
+              <div class="plate-overlay">
+                <span class="lesson-index">02</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Persuade">Persuade</span>
+                  <span class="mode-badge" data-mode="Experience">Experience</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Kuroshio Omakase</h2>
+                <span class="demo-industry">Gastronomía Michelin</span>
+              </div>
+              <p class="demo-desc">Experiencia sensorial de alta cocina japonesa con recorrido estacional kaiseki y selector interactivo de asientos en barra de ciprés.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">Mapa de Barra SVG</span>
+                <span class="craft-chip">Reserva en Vivo</span>
+                <span class="craft-chip">Atmósfera Editorial</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./02-kuroshio-omakase/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/02-kuroshio-omakase" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Vektor Terminal -->
+          <article class="demo-entry" data-modes="Operate" data-industry="sistemas">
+            <a class="demo-plate" href="./03-vektor-terminal/index.html">
+              <img class="ui-shot" src="./assets/hub-03.jpg" alt="Vektor Terminal — Dashboard financiero en tiempo real con gráfico de velas y libro de órdenes" loading="lazy">
+              <div class="plate-overlay">
+                <span class="lesson-index">03</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Operate">Operate</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Vektor Terminal</h2>
+                <span class="demo-industry">Fintech y Mercados</span>
+              </div>
+              <p class="demo-desc">Consola financiera institucional con gráfico de velas en Canvas en tiempo real, libro de órdenes y simulador paramétrico de riesgo.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">Canvas OHLC</span>
+                <span class="craft-chip">Simulador de Riesgo</span>
+                <span class="craft-chip">Modo Operate</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./03-vektor-terminal/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/03-vektor-terminal" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Tactile Synth -->
+          <article class="demo-entry" data-modes="Persuade Experience" data-industry="creativo">
+            <a class="demo-plate" href="./04-tactile-synth/index.html">
+              <img src="./04-tactile-synth/assets/hero-synth.jpg" alt="Tactile Synth — Sintetizador de hardware industrial con perillas analógicas" loading="lazy">
+              <div class="plate-overlay">
+                <span class="lesson-index">04</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Persuade">Persuade</span>
+                  <span class="mode-badge" data-mode="Experience">Experience</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Tactile Synth</h2>
+                <span class="demo-industry">Hardware y Audio</span>
+              </div>
+              <p class="demo-desc">Lanzamiento de sintetizador de escritorio con parallax industrial, osciloscopio en vivo y teclado WebAudio jugable con perillas de filtro y envolvente.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">WebAudio Polifónico</span>
+                <span class="craft-chip">Osciloscopio Canvas</span>
+                <span class="craft-chip">Hardware Launch</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./04-tactile-synth/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/04-tactile-synth" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 Aether Drift -->
+          <article class="demo-entry" data-modes="Experience" data-industry="creativo">
+            <a class="demo-plate" href="./05-aether-drift/index.html">
+              <img class="ui-shot" src="./assets/hub-05.jpg" alt="Aether Drift — Videojuego arcade web a 60 fps con cañón parallax y nave" loading="lazy">
+              <div class="plate-overlay">
+                <span class="lesson-index">05</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Experience">Experience</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Aether Drift</h2>
+                <span class="demo-industry">Gaming Web 60 FPS</span>
+              </div>
+              <p class="demo-desc">Videojuego arcade completo en Canvas con bucle de física a 60 fps, fondos parallax multicapa, efectos de sonido procedurales y árbol de mejoras.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">Game Loop 60fps</span>
+                <span class="craft-chip">Audio Procedural</span>
+                <span class="craft-chip">Sistema de Upgrades</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./05-aether-drift/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/05-aether-drift" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 Termas Patagonia -->
+          <article class="demo-entry" data-modes="Persuade Experience" data-industry="arquitectura">
+            <a class="demo-plate" href="./06-termas-patagonia/index.html">
+              <img src="./06-termas-patagonia/assets/hero-patagonia.jpg" alt="Termas Patagonia — Refugio termal de arquitectura en los Andes patagónicos" loading="lazy">
+              <div class="plate-overlay">
+                <span class="lesson-index">06</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Persuade">Persuade</span>
+                  <span class="mode-badge" data-mode="Experience">Experience</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Termas Patagonia</h2>
+                <span class="demo-industry">Hospitalidad de Lujo</span>
+              </div>
+              <p class="demo-desc">Refugio termal en la cordillera con parallax de montaña, selector atmosférico de luz y clima en vivo y configurador editorial de estadías.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">Parallax Alpino</span>
+                <span class="craft-chip">Motor Clima / Luz</span>
+                <span class="craft-chip">Reserva de Suites</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./06-termas-patagonia/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/06-termas-patagonia" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 07 Helix Bio -->
+          <article class="demo-entry" data-modes="Operate Experience" data-industry="sistemas">
+            <a class="demo-plate" href="./07-helix-bio/index.html">
+              <img class="ui-shot" src="./assets/hub-07.jpg" alt="Helix Bio — Plataforma clínica de genómica con doble hélice DNA interactiva y biomarcadores" loading="lazy">
+              <div class="plate-overlay">
+                <span class="lesson-index">07</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Operate">Operate</span>
+                  <span class="mode-badge" data-mode="Experience">Experience</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Helix Bio</h2>
+                <span class="demo-industry">Biotech y Genómica</span>
+              </div>
+              <p class="demo-desc">Plataforma clínica de secuenciación con doble hélice DNA interactiva en tiempo real, filtros de variantes y tablero limpio de biomarcadores.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">Hélice DNA Canvas</span>
+                <span class="craft-chip">Filtros Clínicos</span>
+                <span class="craft-chip">Precisión Light UI</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./07-helix-bio/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/07-helix-bio" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08 Monolith Drop -->
+          <article class="demo-entry" data-modes="Persuade Operate" data-industry="cultura">
+            <a class="demo-plate" href="./08-monolith-drop/index.html">
+              <img src="./08-monolith-drop/assets/hero-sneaker.jpg" alt="Monolith Drop — Sneaker técnico de edición limitada sobre pedestal monolítico" loading="lazy">
+              <div class="plate-overlay">
+                <span class="lesson-index">08</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Persuade">Persuade</span>
+                  <span class="mode-badge" data-mode="Operate">Operate</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Monolith Drop</h2>
+                <span class="demo-industry">E-Commerce Streetwear</span>
+              </div>
+              <p class="demo-desc">Tienda de lanzamiento limitado con lookbook parallax editorial, selector de tallas con inventario real y cajón de carrito interactivo en vivo.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">Lookbook Parallax</span>
+                <span class="craft-chip">Carrito en Vivo</span>
+                <span class="craft-chip">Stock por Talla</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./08-monolith-drop/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/08-monolith-drop" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 09 Kinetik OS -->
+          <article class="demo-entry" data-modes="Experience" data-industry="creativo">
+            <a class="demo-plate" href="./09-kinetik-os/index.html">
+              <img class="ui-shot" src="./assets/hub-09.jpg" alt="Kinetik OS — Portafolio creativo tipo sistema operativo con ventanas arrastrables y laboratorio cinético" loading="lazy">
+              <div class="plate-overlay">
+                <span class="lesson-index">09</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Experience">Experience</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Kinetik OS</h2>
+                <span class="demo-industry">Portafolio Desktop OS</span>
+              </div>
+              <p class="demo-desc">Estación de trabajo nórdica con ventanas arrastrables y redimensionables, laboratorio cinético Canvas 60fps, terminal CLI funcional y paleta Cmd+K.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">Ventanas OS Reales</span>
+                <span class="craft-chip">Kinetic Type Canvas</span>
+                <span class="craft-chip">Cmd+K + CLI</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./09-kinetik-os/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/09-kinetik-os" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10 Solaris Festival -->
+          <article class="demo-entry" data-modes="Persuade Experience" data-industry="cultura">
+            <a class="demo-plate" href="./10-solaris-festival/index.html">
+              <img src="./10-solaris-festival/assets/hero-stage.jpg" alt="Solaris Festival — Escenario monolítico de hormigón con haces de luz ámbar y azul ultramar" loading="lazy">
+              <div class="plate-overlay">
+                <span class="lesson-index">10</span>
+                <div class="mode-badges">
+                  <span class="mode-badge" data-mode="Persuade">Persuade</span>
+                  <span class="mode-badge" data-mode="Experience">Experience</span>
+                </div>
+              </div>
+            </a>
+            <div class="demo-body">
+              <div class="demo-head">
+                <h2 class="demo-title">Solaris Festival</h2>
+                <span class="demo-industry">Festival y Cultura</span>
+              </div>
+              <p class="demo-desc">Festival de música electrónica y arte lumínico con hero parallax volumétrico, constructor de itinerario con detección de conflictos y mapa SVG en vivo.</p>
+              <div class="demo-craft">
+                <span class="craft-chip">Parallax + Haces Canvas</span>
+                <span class="craft-chip">Agenda con Conflictos</span>
+                <span class="craft-chip">Mapa SVG en Vivo</span>
+              </div>
+              <div class="demo-actions">
+                <a class="btn-live" href="./10-solaris-festival/index.html">
+                  <span>Abrir Demo en Vivo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+                <a class="link-code" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/demos/10-solaris-festival" target="_blank" rel="noopener noreferrer">Código + Prompts</a>
+              </div>
+            </div>
+          </article>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <p>Ningún proyecto coincide con esa combinación de modo e industria.</p>
+            <button type="button" class="filter-btn" id="empty-reset">Mostrar los 10 proyectos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="toolkit-section" aria-label="Instalación local y skills del curso">
+      <div class="container toolkit-grid">
+        <div>
+          <h2>Clona el repositorio e instala los skills del megacurso</h2>
+          <p class="toolkit-copy">
+            Cada proyecto incluye su arquitectura completa (<code>PRODUCT.md</code>, <code>DESIGN.md</code>, <code>PROMPTS.md</code> en ES y PT-BR) junto con los dos skills que usamos con GPT-6.3 Astra High para eliminar el aspecto genérico de IA.
+          </p>
+          <div class="skill-list">
+            <a class="skill-row" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/skills/impeccable" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="skill-name">skills/impeccable/</span>
+                <p class="skill-desc">Dirección de arte, craft floor anti-slop, modos de superficie y auditoría visual.</p>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a class="skill-row" href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/tree/main/skills/astra-web-craft" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="skill-name">skills/astra-web-craft/</span>
+                <p class="skill-desc">Parallax 60fps, Canvas DPR, WebAudio seguro, estado vanilla y QA con Playwright.</p>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="terminal-card">
+          <div class="terminal-bar">
+            <span>Inicio rápido · Terminal</span>
+            <button type="button" class="copy-cmd-btn" id="copy-cmd-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copiar</span>
+            </button>
+          </div>
+          <pre class="terminal-code" id="clone-commands"><span class="c-muted"># Clonar y ejecutar los 10 demos localmente</span>
+<span class="c-cmd">git clone</span> https://github.com/codeaustral-oss/astra-web-pro-megacurso.git
+<span class="c-cmd">cd</span> astra-web-pro-megacurso
+<span class="c-cmd">python3</span> -m http.server 8080 --directory demos
+
+<span class="c-muted"># Instalar skills impeccable + astra-web-craft</span>
+<span class="c-cmd">mkdir -p</span> ~/.agents/skills
+<span class="c-cmd">cp -R</span> skills/impeccable skills/astra-web-craft ~/.agents/skills/</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Aulas de IA</strong> · Megacurso Diseño Web y Productos Pro con GPT-6.3 Astra High (ES &amp; PT-BR)</span>
+      <div class="footer-links">
+        <a href="https://aulasdeia.com" target="_blank" rel="noopener noreferrer">aulasdeia.com</a>
+        <a href="https://github.com/codeaustral-oss/astra-web-pro-megacurso" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/codeaustral-oss/astra-web-pro-megacurso/blob/main/README.md" target="_blank" rel="noopener noreferrer">Guía ES / PT-BR</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const state = { mode: 'all', industry: 'all' };
+      const entries = Array.from(document.querySelectorAll('.demo-entry'));
+      const modeBtns = Array.from(document.querySelectorAll('[data-filter-mode]'));
+      const industryBtns = Array.from(document.querySelectorAll('[data-filter-industry]'));
+      const countEl = document.getElementById('visible-count');
+      const resetBtn = document.getElementById('reset-filters');
+      const emptyState = document.getElementById('empty-state');
+      const emptyReset = document.getElementById('empty-reset');
+      const copyBtn = document.getElementById('copy-cmd-btn');
+
+      function applyFilters() {
+        let visible = 0;
+        entries.forEach((card) => {
+          const modes = (card.dataset.modes || '').split(' ');
+          const industry = card.dataset.industry || '';
+          const matchMode = state.mode === 'all' || modes.includes(state.mode);
+          const matchIndustry = state.industry === 'all' || industry === state.industry;
+          const show = matchMode && matchIndustry;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        countEl.textContent = `${visible} de ${entries.length} demos`;
+        const isFiltered = state.mode !== 'all' || state.industry !== 'all';
+        resetBtn.hidden = !isFiltered;
+        emptyState.hidden = visible > 0;
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.filterMode;
+          modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          applyFilters();
+        });
+      });
+
+      industryBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.industry = btn.dataset.filterIndustry;
+          industryBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          applyFilters();
+        });
+      });
+
+      function resetAll() {
+        state.mode = 'all';
+        state.industry = 'all';
+        modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterMode === 'all')));
+        industryBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filterIndustry === 'all')));
+        applyFilters();
+      }
+
+      resetBtn.addEventListener('click', resetAll);
+      emptyReset.addEventListener('click', resetAll);
+
+      copyBtn.addEventListener('click', async () => {
+        const text = [
+          'git clone https://github.com/codeaustral-oss/astra-web-pro-megacurso.git',
+          'cd astra-web-pro-megacurso',
+          'python3 -m http.server 8080 --directory demos',
+          'mkdir -p ~/.agents/skills',
+          'cp -R skills/impeccable skills/astra-web-craft ~/.agents/skills/'
+        ].join('\n');
+        const label = copyBtn.querySelector('span');
+        try {
+          await navigator.clipboard.writeText(text);
+          label.textContent = 'Copiado';
+        } catch {
+          label.textContent = 'Listo';
+        }
+        setTimeout(() => { label.textContent = 'Copiar'; }, 1800);
+      });
+    })();
+  </script>
+</body>
+</html>

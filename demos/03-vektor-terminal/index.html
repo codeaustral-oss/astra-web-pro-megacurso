@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Terminal de negociación simulada de Macro Fund I. Cotizaciones, profundidad de mercado, órdenes, posiciones y riesgo de cartera en tiempo real.">
+  <title>VEKTOR TERMINAL · Macro Fund I</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2310B981' d='M0 5h8l8 14L24 5h8L16 32zM12 5h8l-4 7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#mercados" aria-label="Vektor Terminal, Mercados">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M0 3h8l8 14 8-14h8L16 30zM12 3h8l-4 7z"/></svg>VEKTOR
+    </a>
+    <nav aria-label="Áreas">
+      <a href="#mercados" aria-current="location">Mercados</a><a href="#cartera">Cartera</a><a href="#riesgo">Riesgo</a><a href="#blotter">Blotter</a>
+    </nav>
+    <div class="session">
+      <span class="status">Mercados abiertos</span>
+      <span class="time"><time id="clock"></time> UTC</span>
+      <span class="desk"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="6" width="16" height="11" rx="2"/><path d="M7 6V4q0-1 1-1h4q1 0 1 1v2M2 10q8 3 16 0M10 10v3"/></svg>Macro Fund I</span>
+      <button id="theme" class="icon" type="button" aria-label="Tema claro" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.8 11.4A8 8 0 0 1 8.6 2.2a7 7 0 0 0 9.2 9.2Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <h1 class="sr">VEKTOR TERMINAL · Simulador de Macro Fund I</h1>
+    <section id="mercados" aria-label="Mercados">
+      <div id="tape" aria-label="Cotizaciones simuladas"></div>
+      <dl class="kpis">
+        <div><dt>NAV</dt><dd id="nav"></dd></div>
+        <div><dt>P&amp;L del día</dt><dd id="pnl"></dd></div>
+        <div><dt>Exposición bruta</dt><dd id="gross"></dd></div>
+        <div><dt>Exposición neta</dt><dd id="net"></dd></div>
+        <div><dt>VaR 95% 1D</dt><dd id="var"></dd></div>
+        <div><dt>Margen usado</dt><dd id="margin"></dd></div>
+      </dl>
+    </section>
+    <div class="workspace">
+      <section class="panel chart" aria-label="Precio y volumen">
+        <div class="chart-tools">
+          <div role="tablist" aria-label="Instrumento" id="tabs"></div>
+          <div class="intervals">
+            <div class="segment" id="frames" role="group" aria-label="Temporalidad">
+              <button>15M</button><button>1H</button><button>4H</button><button>1D</button>
+            </div>
+            <button id="resetChart" class="icon" aria-label="Restablecer vista del gráfico" title="Restablecer vista">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V2m0 5h5M3.5 6.5A7.5 7.5 0 1 1 3 13"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="market" role="tabpanel">
+          <div class="quote">
+            <div class="price"><strong id="last"></strong><span id="change"></span></div>
+            <dl class="ohl"><div><dt title="Apertura">O</dt><dd id="open"></dd></div><div><dt title="Máximo">H</dt><dd id="high"></dd></div><div><dt title="Mínimo">L</dt><dd id="low"></dd></div></dl>
+          </div>
+          <div class="legend"><span class="ma20">MA20 <b id="ma20"></b></span><span class="ma50">MA50 <b id="ma50"></b></span></div>
+          <canvas id="candles" tabindex="0" aria-describedby="keys"></canvas>
+          <span id="keys" class="sr">Usa las flechas para recorrer las velas. Arrastra para desplazar, usa la rueda o dos dedos para ampliar y haz doble clic para restablecer.</span>
+        </div>
+      </section>
+      <section class="panel book" aria-labelledby="bookTitle">
+        <div class="heading"><h2 id="bookTitle">Libro de órdenes</h2><span id="pair"></span></div>
+        <div class="columns"><span>Precio (USD)</span><span id="sizeHeading">Tamaño</span><span>Total acum.</span></div>
+        <div id="asks" class="down"></div>
+        <div class="mid"><strong id="midpoint"></strong><span>Spread <b id="spread"></b></span></div>
+        <div id="bids" class="up"></div>
+      </section>
+      <aside class="panel ticket" aria-labelledby="ticketTitle">
+        <div class="heading"><h2 id="ticketTitle">Ticket de orden</h2><span class="simulation">Simulación</span></div>
+        <form id="ticket" novalidate>
+          <div class="segment" id="sides" role="group" aria-label="Lado">
+            <button type="button" data-side="buy">Comprar</button><button type="button" data-side="sell">Vender</button>
+          </div>
+          <div class="segment" id="types" role="group" aria-label="Tipo de orden">
+            <button type="button" data-type="market">Mercado</button><button type="button" data-type="limit">Límite</button>
+          </div>
+          <div class="fields">
+            <label>Cantidad <span id="unit"></span><input id="qty" type="number" inputmode="decimal" required aria-describedby="error"></label>
+            <label>Precio límite<input id="limit" inputmode="decimal" type="number" min="0.01" step="0.01" disabled aria-describedby="error"></label>
+          </div>
+          <div id="quick" aria-label="Fracción del poder de compra" role="group"><button type="button">25%</button><button type="button">50%</button><button type="button">100%</button></div>
+          <dl class="summary">
+            <div><dt>Nocional estimado</dt><dd id="notional"></dd></div>
+            <div><dt>Comisión (2 pb)</dt><dd id="fee"></dd></div>
+            <div><dt>Impacto en VaR</dt><dd id="impact"></dd></div>
+            <div><dt>Poder de compra restante</dt><dd id="power"></dd></div>
+          </dl>
+          <p id="error" role="alert"></p>
+          <button id="submit" type="submit"></button>
+        </form>
+      </aside>
+      <div class="ledger" id="cartera">
+        <section class="panel" aria-labelledby="positionsTitle">
+          <div class="heading"><h2 id="positionsTitle">Posiciones <span class="count" id="count"></span></h2><span>USD</span></div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Posiciones abiertas">
+            <table id="positions">
+              <thead><tr id="headers"></tr></thead><tbody id="holdings"></tbody>
+              <tfoot><tr><th colspan="5">Total</th><td id="totalValue"></td><td id="totalPnl"></td><td id="totalReturn"></td><td id="totalWeight"></td><td></td></tr></tfoot>
+            </table>
+          </div>
+          <div class="balances"><span>Efectivo <b id="cash"></b></span><span>P&amp;L realizado <b id="realized"></b></span></div>
+        </section>
+        <section class="panel" aria-labelledby="liveTitle">
+          <div class="heading"><h2 id="liveTitle">Órdenes vivas <span class="count" id="openCount"></span></h2></div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Órdenes pendientes"><table>
+            <thead><tr><th>Instrumento</th><th>Hora UTC</th><th>Lado</th><th>Cantidad</th><th>Precio límite</th><th>Nocional</th><th>Acción</th></tr></thead>
+            <tbody id="orders"></tbody>
+          </table></div>
+        </section>
+        <section class="panel" id="blotter" aria-labelledby="blotterTitle">
+          <div class="heading"><h2 id="blotterTitle">Blotter de ejecuciones</h2><span>USD</span></div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Ejecuciones"><table>
+            <thead><tr><th>Hora UTC</th><th>Instrumento</th><th>Lado</th><th>Cantidad</th><th>Precio</th><th>Estado</th></tr></thead>
+            <tbody id="fills"></tbody>
+          </table></div>
+        </section>
+      </div>
+    </div>
+    <section class="panel risk" id="riesgo" aria-labelledby="riskTitle">
+      <div class="heading"><h2 id="riskTitle">Simulador de estrés</h2><button id="resetStress">Restablecer</button></div>
+      <div class="risk-grid">
+        <div class="stress">
+          <label for="vol">Shock de volatilidad <output for="vol" id="volOut"></output></label>
+          <input type="range" min="0" max="200" step="5" value="0" id="vol">
+          <label for="rates">Desplazamiento de tasas <output for="rates" id="ratesOut"></output></label>
+          <input type="range" min="-150" max="300" step="5" value="0" id="rates">
+          <div id="presets"><button>GFC 2008</button><button>Covid 2020</button><button>Shock de tasas 2022</button></div>
+          <table class="metrics">
+            <thead><tr><th>Métrica</th><th>Escenario</th><th>Dif. vs. base</th></tr></thead>
+            <tbody id="metrics"></tbody>
+          </table>
+          <table class="contrib">
+            <thead><tr><th colspan="2">Contribución al riesgo</th><th>Peso</th></tr></thead>
+            <tbody id="contributions"></tbody>
+          </table>
+        </div>
+        <div class="projection">
+          <h3>Abanico de equity</h3>
+          <div class="legend"><span class="history">NAV histórico</span><span class="median">Mediana</span><span class="inner">P25–P75</span><span class="outer">P5–P95</span></div>
+          <canvas id="fan" role="img"></canvas>
+          <div class="forecast"><span>Proyección a 60 días</span><span>P5 <b id="p5"></b></span><span>Mediana <b id="p50"></b></span><span>P95 <b id="p95"></b></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>VEKTOR · Macro Fund I</span><span>Datos simulados · USD · UTC</span></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

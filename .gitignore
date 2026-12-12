@@ -1,0 +1,13 @@
+# Local video build intermediates & large MP4s (hosted on aulasdeia.com CDN, not in Git)
+course-video/captures/
+course-video/build/
+course-video/qa/
+course-video/web-upload-*/
+*.mp4
+*.wav
+*.m4a
+__pycache__/
+*.pyc
+.DS_Store
+.impeccable/
+demos/*/.impeccable/

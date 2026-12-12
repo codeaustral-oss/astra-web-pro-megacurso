@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es-AR" data-light="amanecer">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111518">
+  <meta name="description" content="Descubrí Termas del Sur en El Chaltén, Patagonia argentina. Elegí tu suite frente a la montaña y diseñá tu estancia termal.">
+  <title>Termas del Sur · Patagonia Sanctuary</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23111518'/%3E%3Cpath d='M4 26 14 13 17 17 22 7 36 26M9 30Q14 27 20 30T31 30' fill='none' stroke='%23F2EFE9' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@300..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reserva">Ir a la reserva</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 68 50">
+      <path d="m2 34 15-17 5 5L34 3l8 15 4-5 20 21M13 30l7-6 4 2 10-23-3 19 4-4 6 8 5-13 6 16M34 3l2 10 6 5"/>
+      <path d="M4 37c12 4 18-6 31-2s18 3 29 0M12 42c10 0 13-5 24-2s13 2 20 1M21 46q7-3 15-1t11 1"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="dawn" viewBox="0 0 24 24">
+      <path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M4 7l2.4 2.4M20 7l-2.4 2.4M2 12l1 .5m19-.5-1 .5"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.5 2.5m11 11L20 20M4 20l2.5-2.5m11-11L20 4"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M21 15.5A9.4 9.4 0 0 1 9 3a9.4 9.4 0 1 0 12 12.5ZM17 2v6m-3-3h6m1 4v2m-1-1h2"/>
+    </symbol>
+    <symbol id="water" viewBox="0 0 24 24">
+      <path d="M2 16q2.5-2 5 0t5 0 5 0 5 0M2 20q2.5-2 5 0t5 0 5 0 5 0M6 11c-3-3 3-4 0-7m6 7c-3-3 3-6 0-9m6 9c-3-3 3-4 0-7"/>
+    </symbol>
+    <symbol id="temp" viewBox="0 0 24 24">
+      <path d="M13.5 13.2V5a3 3 0 0 0-6 0v8.2a5 5 0 1 0 6 0ZM10.5 9v8M17 5h3m-3 4h2"/>
+      <circle cx="10.5" cy="17" r="1.3"/>
+    </symbol>
+    <symbol id="wind" viewBox="0 0 24 24">
+      <path d="M2 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <a class="brand" href="#inicio" aria-label="Termas del Sur, inicio">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span>Termas del Sur<small>Patagonia Sanctuary</small></span>
+    </a>
+    <a class="cta" href="#reserva">Reservar <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="navigation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8h22M1 16h22"/></svg>
+    </button>
+    <nav id="navigation" aria-label="Navegación principal">
+      <a href="#suites">Suites</a>
+      <a href="#ritual">Ritual termal</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="title">
+      <div class="landscape">
+        <img id="panorama" src="./assets/hero-patagonia.jpg" width="1344" height="756" alt="Vapor sobre la piscina infinita de basalto, con el río turquesa y las cumbres nevadas del Fitz Roy al amanecer." fetchpriority="high">
+        <div class="glow"></div>
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <canvas id="mist" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-copy">
+        <h1 id="title">Termas <em>del Sur</em></h1>
+        <p>Un santuario termal privado al pie del Fitz Roy.</p>
+      </div>
+      <p class="rail rail-left" aria-hidden="true">49°19′53″ S &nbsp;·&nbsp; 72°53′10″ O</p>
+      <p class="rail rail-right" aria-hidden="true">Agua geotermal &nbsp;·&nbsp; 400 m s. n. m.</p>
+      <div class="light-slot">
+        <div class="lights" role="radiogroup" aria-label="Luz del paisaje">
+          <button type="button" role="radio" data-time="amanecer" aria-checked="true" title="Amanecer Glacial">
+            <svg aria-hidden="true"><use href="#dawn"/></svg><span>Amanecer Glacial</span>
+          </button>
+          <button type="button" role="radio" data-time="dorada" aria-checked="false" tabindex="-1" title="Hora Dorada">
+            <svg aria-hidden="true"><use href="#sun"/></svg><span>Hora Dorada</span>
+          </button>
+          <button type="button" role="radio" data-time="noche" aria-checked="false" tabindex="-1" title="Noche Austral">
+            <svg aria-hidden="true"><use href="#moon"/></svg><span>Noche Austral</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <a class="discover" href="#suites"><span><svg aria-hidden="true"><use href="#arrow"/></svg></span>Descubrir</a>
+        <dl class="readings" aria-label="Condiciones simuladas en El Chaltén" title="Condiciones y hora simuladas según la luz elegida">
+          <div><dt><svg aria-hidden="true"><use href="#water"/></svg>Agua</dt><dd id="water-value">39,6 °C</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#temp"/></svg>Aire</dt><dd id="air-value">6 °C</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#wind"/></svg>Viento</dt><dd id="wind-value">12 km/h</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#clock"/></svg>El Chaltén</dt><dd id="scene-time">07:12</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="architecture" id="suites" aria-labelledby="suite-heading">
+      <figure class="interior">
+        <img src="./assets/cabin-interior.jpg" alt="Suite de madera cálida con chimenea negra suspendida y ventanales de piso a techo frente a las Torres del Paine al anochecer." width="1344" height="756" decoding="async">
+      </figure>
+      <div class="prose">
+        <h2 id="suite-heading">Suites frente<br> <em>a la montaña</em></h2>
+        <p>Desde el sillón junto al fuego se ve cómo la última luz se retira de las cumbres. La chimenea cuelga del techo para dejar libre la vista, de un extremo al otro del ventanal.</p>
+        <p>Tres formas de habitar el valle, desde un refugio para dos hasta un pabellón para cuatro.</p>
+        <a class="text-link" href="#reserva">Elegir mi suite <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section class="ritual" id="ritual" aria-labelledby="ritual-heading">
+      <div class="thermal" aria-hidden="true">
+        <svg viewBox="0 0 600 380" id="ripples"></svg>
+        <span>40 °C</span>
+      </div>
+      <div class="prose">
+        <h2 id="ritual-heading">El ritual <em>termal</em></h2>
+        <p>El agua se calienta en las profundidades de la tierra. En su ascenso, recoge minerales de la roca y brota en las piscinas de basalto a 40 °C.</p>
+        <p>La primera inmersión es al aire libre. Al salir, unos pasos sobre la piedra, una pausa en el aire frío del valle y, cuando el vapor vuelve a despejarse, otro baño frente al Fitz Roy.</p>
+        <a class="text-link" href="#reserva">Diseñar mi estancia <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section id="reserva" class="booking" aria-labelledby="booking-heading">
+      <h2 id="booking-heading">Tu estancia <em>en el sur</em></h2>
+      <form id="booking-form" novalidate>
+        <div class="choices">
+          <fieldset class="suites">
+            <legend>Elegí tu suite</legend>
+            <label>
+              <input type="radio" name="suite" value="refugio" checked data-rate="1280" data-max="2">
+              <svg viewBox="0 0 124 68" aria-hidden="true">
+                <path d="M2 60h120M8 30 98 5l16 20H12m3 4v28h94V28M38 25v32m14-32v32m14-32v32m14-32v32m14-32v32M75 11V4h5v6M19 33h13v24M7 60v4m105-4v4"/>
+                <path d="M43 44l5-6m9 9 5-6m9 3 5-6m9 9 5-6m9 3 5-6M24 21 97 1" opacity=".55"/>
+              </svg>
+              <span><strong>Refugio Glaciar</strong><small>68 m² · Vista al glaciar · Hasta 2 huéspedes</small></span>
+              <span class="rate"><b>USD 1.280</b> / noche</span>
+            </label>
+            <label>
+              <input type="radio" name="suite" value="domo" data-rate="1640" data-max="3">
+              <svg viewBox="0 0 124 68" aria-hidden="true">
+                <path d="M1 60h122M9 57l4-22 12-17L46 7l16-3 16 3 21 11 12 17 4 22ZM9 57l24-17 12 17 17-26 17 26 12-17 24 17M13 35l20 5-8-22 24 3-3-14 16 24L78 7l-3 14 24-3-8 22 20-5M33 40l16-19 13 10 13-10 16 19M49 21 62 4l13 17M62 31v26M12 60v4m100-4v4"/>
+              </svg>
+              <span><strong>Domo Basalto</strong><small>86 m² · Vista al valle · Hasta 3 huéspedes</small></span>
+              <span class="rate"><b>USD 1.640</b> / noche</span>
+            </label>
+            <label>
+              <input type="radio" name="suite" value="pabellon" data-rate="2450" data-max="4">
+              <svg viewBox="0 0 124 68" aria-hidden="true">
+                <path d="M1 60h122M3 30 28 8l25 22m-45 0v27h40V30L28 13 8 30h40M28 13v44M18 30v27m20-27v27M48 37h21m-21-4h21M63 30 90 3l30 27M69 30v27h45V30L90 8 69 30h45M90 8v49M79 30v27m23-27v27M48 57h21M6 60v4m111-4v4M56 37v20m6-20v20"/>
+                <path d="M12 43l4-5m6 9 4-5m5 1 4-5m38 5 4-5m6 8 4-5m7 2 4-5m8 8 4-5" opacity=".55"/>
+              </svg>
+              <span><strong>Pabellón Fitz Roy</strong><small>124 m² · Vista al Fitz Roy · Hasta 4 huéspedes</small></span>
+              <span class="rate"><b>USD 2.450</b> / noche</span>
+            </label>
+          </fieldset>
+          <div class="duration">
+            <div>
+              <div class="night-label"><label for="nights">Noches</label><output for="nights" id="night-count">2</output></div>
+              <input type="range" min="2" max="10" value="2" id="nights">
+              <div class="ticks" aria-hidden="true"><span>2</span><span>10</span></div>
+            </div>
+            <div>
+              <span id="guest-label">Huéspedes</span>
+              <div class="stepper" role="group" aria-labelledby="guest-label">
+                <button type="button" id="minus" aria-label="Quitar huésped"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+                <output id="guests">2</output>
+                <button type="button" id="plus" aria-label="Añadir huésped" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <fieldset class="extras">
+            <legend>Experiencias opcionales</legend>
+            <label>
+              <input type="checkbox" id="flight" data-price="1900">
+              <span>Traslado en helicóptero desde El Calafate<small>Ida y vuelta · <b>USD 1.900</b> por trayecto</small></span>
+            </label>
+            <label>
+              <input type="checkbox" id="bath" data-price="320">
+              <span>Baño termal privado al amanecer<small><b>USD 320</b> por noche</small></span>
+            </label>
+            <label>
+              <input type="checkbox" id="trek" data-price="450">
+              <span>Trekking guiado sobre hielo<small><b>USD 450</b> por huésped</small></span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="summary">
+          <h3>Tu reserva</h3>
+          <p id="selection"></p>
+          <dl class="bill">
+            <div><dt id="accommodation"></dt><dd id="subtotal"></dd></div>
+            <div><dt>Total de extras</dt><dd id="extra-cost"></dd></div>
+            <div id="flight-row" hidden><dt>Helicóptero × 2 trayectos</dt><dd id="flight-cost"></dd></div>
+            <div id="bath-row" hidden><dt id="bath-label"></dt><dd id="bath-cost"></dd></div>
+            <div id="trek-row" hidden><dt id="trek-label"></dt><dd id="trek-cost"></dd></div>
+            <div><dt>Tasa ecológica (3 %)</dt><dd id="eco"></dd></div>
+            <div class="total"><dt>Total</dt><dd id="total"></dd></div>
+          </dl>
+          <span class="sr" id="announce" role="status"></span>
+          <div class="contact">
+            <label for="name">Nombre y apellido</label>
+            <input type="text" name="name" id="name" autocomplete="name" required maxlength="100" aria-describedby="name-error">
+            <small id="name-error"></small>
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" autocomplete="email" required maxlength="254" aria-describedby="email-error">
+            <small id="email-error"></small>
+            <label for="arrival">Fecha de llegada</label>
+            <input type="date" max="9999-12-31" name="arrival" id="arrival" required aria-describedby="arrival-error">
+            <small id="arrival-error"></small>
+            <button class="cta" type="submit">Confirmar reserva <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <p>Simulación de reserva. Tus datos se quedan en este dispositivo y no se realiza ningún cobro.</p>
+          </div>
+          <div class="confirmation" tabindex="-1" hidden>
+            <svg aria-hidden="true"><use href="#check"/></svg>
+            <h3>Reserva confirmada</h3>
+            <b id="code"></b>
+            <p id="visit"></p>
+            <p>Confirmación de demostración, sin cargos ni envío de correo.</p>
+            <button type="button" class="text-link" id="again">Nueva reserva <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="ubicacion" class="location" aria-labelledby="location-heading">
+      <h2 id="location-heading">El <em>Chaltén</em></h2>
+      <p>Santa Cruz, Patagonia argentina</p>
+      <p class="coordinates"><a href="https://www.elchalten.gob.ar/wp-content/uploads/2019/10/Plan-de-Forestaci%C3%B3n-con-Especies-Nativas-en-El-Chalt%C3%A9n_ClarkeVettese_2019.pdf" title="Coordenadas del municipio de El Chaltén (PDF)" target="_blank" rel="noopener noreferrer">49°19′53″ S &nbsp; 72°53′10″ O</a> <span><a href="https://www.argentina.travel/actividades/el-chalten" target="_blank" rel="noopener noreferrer" title="Altitud de El Chaltén · Turismo de Argentina">400 m s. n. m.</a></span></p>
+      <p>Hora local <time id="local"></time></p>
+      <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=-49.33139,-72.88611" target="_blank" rel="noopener noreferrer">Ver El Chaltén en el mapa <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+  </main>
+  <footer>
+    <a href="#inicio" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><span>Termas del Sur<small>Patagonia Sanctuary</small></span></a>
+    <a class="back" href="#inicio">Volver arriba <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

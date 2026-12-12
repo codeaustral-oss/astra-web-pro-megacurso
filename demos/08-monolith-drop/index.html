@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EFEFED">
+  <meta name="description" content="Inspect the MØ-04 Runner in three studio finishes. Explore the shell parka and Dyneema sling from MØNØLITH STUDIO Drop 04.">
+  <title>MØNØLITH STUDIO · DROP 04</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%230d0d0d' d='M0 0h36v36H0z'/%3E%3Cpath fill='%23b8ff2c' d='M4 27l6-18h6l-6 18zm8 0 6-18h6l-6 18zm8 0 6-18h6l-6 18z'/%3E%3C/svg%3E">
+  <link rel="preload" href="./assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="mark" viewBox="0 0 36 24">
+        <path stroke="none" fill="currentColor" d="M0 24 8 0h8L8 24zm10 0 8-24h8l-8 24zm10 0 8-24h8l-8 24z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8"/><path d="M12 0v7m0 10v7M0 12h7m10 0h7"/>
+      </symbol>
+      <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+        <path d="M-1 1 1-1M0 8 8 0M7 9 9 7M0 0l8 8" stroke="currentColor" opacity=".24" stroke-width=".7"/>
+      </pattern>
+      <pattern id="strap" width="4" height="6" patternUnits="userSpaceOnUse">
+        <path d="M1 0v6" stroke="currentColor" opacity=".5"/>
+      </pattern>
+      <symbol id="sling" viewBox="0 0 600 360">
+        <g fill="url(#strap)" stroke="currentColor">
+          <path d="M155 124 122 58 79 78l44 88m288-35 43-67 43 22-45 87"/>
+          <path d="m86 90 42-21m-35 36 43-21m310-7 44 23m-53-9 44 23"/>
+          <path d="m134 142-83-21-9 38 79 36m349-56 78-17 8 38-84 33"/>
+        </g>
+        <g stroke="currentColor">
+          <path fill="var(--stone)" d="M155 99Q285 74 422 98l69 45-26 118q-4 17-26 19H141q-20 0-26-19L89 144Z"/>
+          <path fill="url(#weave)" d="M155 99Q285 74 422 98l69 45-26 118q-4 17-26 19H141q-20 0-26-19L89 144Z"/>
+          <path d="m90 144 69 21h262l69-22m-335-44 13 14q111-20 244 0l10-15m-254 15-9 52-18 115m271-167 9 52 18 115m-319-24q155 16 345 0"/>
+          <path stroke-dasharray="4 4" d="m151 103-51 44 24 109q5 16 22 16h287q20 0 24-16l23-108-58-44M162 118q121-20 255 0M153 166l-19 107m294-106 18 105"/>
+          <path stroke-width="7" d="M115 144q171-24 350 0"/>
+          <path stroke="var(--chalk)" stroke-dasharray="1 3" d="M115 144q171-24 350 0"/>
+          <path fill="var(--chalk)" d="m384 132 16 2-1 8-16-1zm12 7 5-2 21 23-6 4z"/>
+        </g>
+        <g class="exterior" stroke="currentColor">
+          <path fill="url(#strap)" d="M116 158h24l13 51 101-2v29l-122 2zM464 158h-24l-13 51-101-2v29l122 2z"/>
+          <path fill="var(--stone)" d="M241 201h98v40h-98z"/>
+          <path d="M248 207h6v28h-6zm78 0h6v28h-6z"/>
+          <path fill="currentColor" d="M260 199h60v44h-60z"/>
+          <path stroke="var(--chalk)" d="m265 206 25 27 25-27m-50 9 25 24 25-24"/>
+          <circle cx="290" cy="214" r="5" stroke="var(--chalk)"/>
+          <path d="M267 175h46v13h-46z"/><use href="#mark" x="284" y="177" width="13" height="9"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="brand" href="#drop-04"><svg aria-hidden="true"><use href="#mark"/></svg>MØNØLITH STUDIO</a>
+      <nav aria-label="Main" id="navigation">
+        <a href="#drop-04" aria-current="location">Drop 04</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#capsule">Archive Capsule</a>
+      </nav>
+      <div class="header-actions">
+        <span class="live"><i></i>DROP 04 · LIVE</span>
+        <button id="cart-open-btn" aria-controls="cart-drawer" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h15l1 14h-17zM8 10V6a4 4 0 1 1 8 0v4"/></svg>
+          <span>BAG [<span id="count" aria-live="polite">0</span>]</span>
+        </button>
+        <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8h22M1 16h22"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap" id="drop-04" aria-labelledby="runner-heading">
+      <div class="mast">
+        <h1 id="runner-heading">MØ-04 RUNNER</h1>
+        <div class="edition">
+          <svg viewBox="0 0 162 24" aria-hidden="true" preserveAspectRatio="none">
+            <path stroke-width="1" d="M1 0v24m7 0V0m8 0v24m4 0V0m14 0v24m4 0V0m2 0v24m7 0V0m15 0v24m9 0V0m9 0v24m16 0V0m6 0v24m8 0V0m5 0v24m8 0V0m18 0v24m3 0V0m9 0v24m8 0V0"/>
+            <path stroke-width="2" d="M4 0v24m9 0V0m11 0v24m20 0V0m12 0v24m9 0V0m11 0v24m14 0V0m9 0v24m14 0V0m14 0v24m9 0V0m21 0v24"/>
+            <path stroke-width="4" d="M29 0v24m22 0V0m34 0v24m21 0V0m13 0v24m12 0V0m17 0v24"/>
+          </svg>
+          EDITION 04 / 350 · MONTEBELLUNA
+        </div>
+      </div>
+      <div class="showcase">
+        <figure class="stage" data-photo="runner">
+          <div class="inspection" tabindex="0" role="group" aria-label="Macro inspection. Move your pointer, drag or use arrow keys to magnify. Escape hides the lens.">
+            <img src="./assets/hero-sneaker.jpg" width="1152" height="864" fetchpriority="high" draggable="false" alt="MØ-04 Runner on a cast concrete plinth">
+            <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lens" aria-hidden="true">
+              <img src="./assets/hero-sneaker.jpg" width="1152" height="864" alt="">
+              <svg viewBox="0 0 192 192">
+                <path d="M96 0v15m0 162v15M0 96h15m162 0h15M96 80v12m0 8v12M80 96h12m8 0h12"/>
+              </svg>
+            </div>
+          </div>
+          <figcaption>
+            <span class="coords"><svg aria-hidden="true"><use href="#target"/></svg><span id="position">X: 52% Y: 48%</span> · 2.2×</span>
+            <span id="material">ENGINEERED 3D-KNIT UPPER</span>
+            <button id="loupe" aria-pressed="true">LOUPE: <span>ON</span><i></i></button>
+          </figcaption>
+        </figure>
+        <div class="console">
+          <div class="purchase" data-product="runner" data-mode="hero"></div>
+          <dl class="specs">
+            <div>
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 21C4 17 7 10 13 6c4-2 8-3 12-3 0 7-3 14-9 17l-5 1zM3 25 19 9m-8 8h9m-5-4V5"/></svg>
+              <dt>Mass</dt><dd>284g</dd>
+            </div>
+            <div>
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22h24M3 18 24 8v10M4 5h8M8 5v9m-3-3 3 3 3-3"/></svg>
+              <dt>Heel Drop</dt><dd>6.0mm</dd>
+            </div>
+            <div>
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m2 9 12-6 12 6-12 6zM2 14l12 6 12-6M2 19l12 6 12-6"/></svg>
+              <dt>Midsole</dt><dd>Hollow Pebax®</dd>
+            </div>
+            <div>
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 26S5 17 5 11a9 9 0 0 1 18 0c0 6-9 15-9 15Z"/><circle cx="14" cy="11" r="3.5"/></svg>
+              <dt>Production</dt><dd>Montebelluna, IT</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="lookbook" aria-labelledby="weather">
+      <div class="wrap">
+        <h2 id="weather">WEATHERPROOF<br>ARCHITECTURE</h2>
+        <div class="editorial">
+          <div class="portrait" data-photo="parka">
+            <img src="./assets/lookbook-jacket.jpg" width="864" height="1152" alt="Seam-taped S-09 shell parka against board-formed concrete">
+          </div>
+          <div class="ledger">
+            <div class="detail"><img src="./assets/hero-sneaker.jpg" width="1152" height="864" alt="Detail of the runner’s knit and molded cage"></div>
+            <ul class="fabrics">
+              <li>3-Layer 28,000mm Hydrostatic Shell</li>
+              <li>13mm Ultrasonic Seam Tape</li>
+              <li>Matte YKK AquaGuard®</li>
+            </ul>
+            <div class="purchase" data-product="parka" data-mode="look"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capsule" class="wrap" aria-labelledby="archive">
+      <h2 id="archive">ARCHIVE CAPSULE</h2>
+      <div class="catalog">
+        <article>
+          <div class="catalog-photo" data-photo="runner"><img src="./assets/hero-sneaker.jpg" width="1152" height="864" alt="MØ-04 Runner"></div>
+          <div class="purchase" data-product="runner"></div>
+        </article>
+        <article>
+          <div class="catalog-photo" data-photo="parka"><img src="./assets/lookbook-jacket.jpg" width="864" height="1152" alt="S-09 Shell Parka"></div>
+          <div class="purchase" data-product="parka"></div>
+        </article>
+      </div>
+      <article class="sling-row">
+        <div class="blueprint">
+          <div role="group" aria-label="Sling schematic view" class="segmented">
+            <button aria-pressed="true">EXTERIOR</button>
+            <button aria-pressed="false">X-RAY INTERNAL</button>
+          </div>
+          <svg viewBox="0 0 600 360" role="img" aria-label="Sling, 340mm by 175mm, waterproof zip track and Fidlock V-Buckle">
+            <defs>
+              <marker id="tip" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto-start-reverse"><path d="m0 0 6 3-6 3z" fill="currentColor" stroke="none"/></marker>
+            </defs>
+            <use href="#sling"/>
+            <g class="external">
+              <path d="M290 221v49l94 29h90m-234-165-53-98H49"/>
+              <circle cx="290" cy="221" r="4"/><circle cx="240" cy="134" r="4"/>
+              <text x="48" y="28">Waterproof zip track</text><text x="380" y="318">Fidlock V-Buckle</text>
+            </g>
+            <g class="internal">
+              <path d="M134 145q155-25 312 0l-20 106H154z" fill="var(--carbon)"/>
+              <path d="M151 156q139-23 278 0l-16 84H167Z" fill="var(--lime)" stroke-dasharray="4 3"/>
+              <path d="M176 180h227l-8 48H184zM205 180v48m164-48v48M290 184V38h136"/>
+              <text x="198" y="29">Padded compartment</text><text x="248" y="211">Dyneema®</text>
+            </g>
+            <g class="dimensions">
+              <path d="M89 175v171m402-168v168M359 89h228M460 280h127" stroke-dasharray="4 4"/>
+              <path d="M90 338h400M578 90v189" marker-start="url(#tip)" marker-end="url(#tip)"/>
+              <text x="266" y="328">340mm</text><text transform="translate(568 211) rotate(-90)">175mm</text>
+            </g>
+          </svg>
+        </div>
+        <div class="purchase" data-product="sling"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <a href="#drop-04" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>MØNØLITH STUDIO</a>
+        <a href="#drop-04">Drop 04</a><a href="#lookbook">Lookbook</a><a href="#capsule">Archive Capsule</a>
+      </div>
+      <div class="footer-row metadata"><span>DROP 04 · ARCHIVE / 350</span><span>45.7753° N, 12.0468° E · Montebelluna</span></div>
+    </div>
+  </footer>
+
+  <dialog id="cart-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <h2 id="drawer-title">BAG [0]</h2>
+      <button id="cart-close" aria-label="Close bag" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="drawer-content"></div>
+  </dialog>
+</body>
+</html>

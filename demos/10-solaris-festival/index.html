@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070913">
+  <meta name="description" content="Solaris 26 en el Parque Industrial del Sur. Explora el cartel, arma tu itinerario de tres noches y elige tus pases.">
+  <title>SOLARIS 26 — Festival de música electrónica y artes visuales</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23FF9E1B'/%3E%3Cpath d='M1 20 27 5M2 25 31 8M6 28 32 13' stroke='%23070913' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="solar" viewBox="0 0 40 40">
+      <g transform="rotate(-30 20 20)" fill="currentColor" stroke="none">
+        <path d="M7.6 5.6a19 19 0 0 1 24.8 0ZM5.6 7.6h28.8a19 19 0 0 1 2.6 4H3a19 19 0 0 1 2.6-4ZM2.2 13.5h35.6a19 19 0 0 1 1 4.1H1.2a19 19 0 0 1 1-4.1ZM1 19.5h38a19 19 0 0 1-.5 4.2h-37a19 19 0 0 1-.5-4.2ZM2 25.5h36a19 19 0 0 1-2 4H4a19 19 0 0 1-2-4ZM5.7 31.5h28.6a18.4 18.4 0 0 1-28.6 0Z"/>
+      </g>
+    </symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+    <symbol id="warning" viewBox="0 0 24 24"><path d="M12 2 1 21h22ZM12 9v5m0 3v.1"/></symbol>
+  </svg>
+
+  <header id="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#inicio" aria-label="Solaris, inicio"><svg aria-hidden="true"><use href="#solar"/></svg>SOLARIS</a>
+      <nav id="navigation" aria-label="Secciones">
+        <a href="#lineup">Cartel</a><a href="#mapa">Mapa</a><a href="#pases">Pases</a>
+      </nav>
+      <button class="itinerary" data-open aria-haspopup="dialog" aria-controls="drawer">
+        <svg aria-hidden="true"><use href="#bookmark"/></svg>Mi Itinerario <span class="count">3</span>
+      </button>
+      <button class="icon-button menu" aria-expanded="false" aria-controls="navigation" aria-label="Menú">
+        <svg aria-hidden="true"><use href="#menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="title">
+      <div class="scene">
+        <img src="./assets/hero-stage.jpg" width="1344" height="756" alt="Luces ámbar y azules atraviesan el escenario monumental de Solaris sobre el público al anochecer." fetchpriority="high">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="wrap hero-content">
+        <div>
+          <h1 id="title">SOLARIS <span>26</span></h1>
+          <p class="details">
+            <span><svg aria-hidden="true"><use href="#calendar"/></svg>14–16 Noviembre 2026</span>
+            <span><svg aria-hidden="true"><use href="#pin"/></svg>Parque Industrial del Sur</span>
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#lineup">Armar Mi Itinerario<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button ghost" href="#pases"><svg aria-hidden="true"><use href="#ticket"/></svg>Reservar Pases</a>
+          </div>
+        </div>
+        <a class="explore" href="#lineup" aria-label="Explorar cartel">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="orbit" d="M14 60a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+            <g fill="currentColor" stroke="none">
+              <text><textPath href="#orbit" startOffset="25%">EXPLORAR CARTEL</textPath></text>
+              <text><textPath href="#orbit" startOffset="75%">EXPLORAR CARTEL</textPath></text>
+              <circle cx="14" cy="60" r="2.3"/><circle cx="106" cy="60" r="2.3"/>
+            </g>
+            <path d="M60 40v40M45 65l15 15 15-15"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap section" id="lineup" aria-labelledby="cartel">
+      <div class="heading">
+        <h2 id="cartel">Cartel</h2>
+        <label class="search"><svg aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" placeholder="Buscar artista o género" aria-label="Buscar artista o género en el día seleccionado" id="query">
+        </label>
+      </div>
+      <div id="days" role="tablist" aria-label="Día del festival"></div>
+      <div id="filters" role="group" aria-label="Escenario"></div>
+      <div id="alert" aria-live="polite"></div>
+      <div id="slots" role="tabpanel"></div>
+      <p id="updates" class="sr" role="status"></p>
+    </section>
+
+    <section id="mapa" class="section" aria-labelledby="map-title">
+      <div class="wrap">
+        <h2 id="map-title">Mapa del festival</h2>
+        <div class="map-layout">
+          <svg id="plan" viewBox="0 0 640 500" role="group" aria-label="Plano interactivo de escenarios. Selecciona una estructura para ver sus datos.">
+            <defs>
+              <pattern id="grid" width="44" height="24" patternUnits="userSpaceOnUse">
+                <path d="M0 0 44 24M0 24 44 0" fill="none" stroke="#8C92AC" opacity=".14"/>
+              </pattern>
+              <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <path d="M0 0v7" stroke="#8C92AC" opacity=".4" stroke-width="2"/>
+              </pattern>
+              <g id="shed" stroke="#8C92AC" stroke-width="1.4">
+                <path d="M0 0 40-22 64-9V8L24 30 0 17Z" fill="#131830"/>
+                <path d="M0 0 24 13 64-9M24 13v17" fill="none"/>
+                <path d="m5 3 40-22m-34 25 40-22m-34 25 40-22" opacity=".45"/>
+              </g>
+            </defs>
+            <rect width="640" height="500" fill="url(#grid)"/>
+            <g fill="none" stroke="#8C92AC" opacity=".55" stroke-linejoin="round">
+              <path d="M16 187 300 32l125 69 20-10 171 93v142L320 487 16 321Z" fill="#131830" fill-opacity=".5"/>
+              <path d="M27 194 300 45l125 69 20-10 160 87v128L320 474 27 314Z" stroke-dasharray="4 6"/>
+              <path d="m17 251 57-31 28 15-57 31Zm401-121 30-16 121 66-30 16ZM160 385l75-41 22 12-75 41Zm285 5 88-48 23 13-88 48Z" fill="url(#hatch)"/>
+              <path d="M108 114 252 35M81 117 241 29m232 61 141 77m-126-79 129 70M29 342l169 92m-163-80 151 82m268-7 155-85m-143 87 138-75"/>
+              <use href="#shed" x="82" y="199"/><use href="#shed" x="118" y="217"/>
+              <use href="#shed" x="406" y="363"/><use href="#shed" x="447" y="340"/>
+              <use href="#shed" x="215" y="395"/><use href="#shed" x="360" y="394"/>
+            </g>
+            <g class="route" data-route="01">
+              <path d="M283 164 213 202v41l-73 40"/><text x="208" y="230">4 min</text>
+            </g>
+            <g class="route" data-route="02">
+              <path d="m360 165 65 36v26l82 45"/><text x="432" y="223">6 min</text>
+            </g>
+            <g class="route" data-route="12">
+              <path d="m168 289 93 51h122l89-49"/><text x="320" y="347">5 min</text>
+            </g>
+            <g class="structure" data-stage="0" tabindex="0" role="button" aria-label="Monolith Main">
+              <rect x="201" y="10" width="238" height="164" fill="transparent"/>
+              <ellipse class="halo" cx="320" cy="123" rx="105" ry="52"/>
+              <path d="M212 126 320 67l108 59-108 59Z" class="base"/>
+              <path d="m245 116 75-41 75 41-75 41Z" class="roof"/>
+              <path d="M245 116V79l75-41 75 41v37l-20 11V89l-55-30-55 30v38Zm51 28V94l24-13 24 13v50l-24 13Z"/>
+              <path d="m245 79 20 10m110 0 20-10M296 94l24 13 24-13m-24 13v50M265 89l31 17m79-17-31 17M320 38v21" fill="none"/>
+              <text x="320" y="30">Monolith Main</text>
+            </g>
+            <g class="structure" data-stage="1" tabindex="0" role="button" aria-label="Aurora Dome">
+              <rect x="22" y="244" width="210" height="145" fill="transparent"/>
+              <ellipse class="halo" cx="126" cy="301" rx="89" ry="46"/>
+              <ellipse class="base" cx="126" cy="301" rx="83" ry="40"/>
+              <path d="M56 298a70 66 0 0 1 140 0c-20 39-120 39-140 0Z"/>
+              <path d="m56 298 23-32 18 56 29-48 29 48 18-56 23 32m-117-32 47 8 47-8-47-34Zm18 56-4-74m62 74 4-74M56 298q70-36 140 0" fill="none"/>
+              <text x="126" y="369">Aurora Dome</text>
+            </g>
+            <g class="structure" data-stage="2" tabindex="0" role="button" aria-label="Subterranean Lab">
+              <rect x="408" y="235" width="224" height="146" fill="transparent"/>
+              <ellipse class="halo" cx="517" cy="297" rx="98" ry="50"/>
+              <path d="m419 294 98-53 98 53-98 53Z" class="base"/>
+              <path d="M440 286v-23l82-44 71 39v23l-82 45Z"/>
+              <path d="m440 263 71 39 82-44m-82 44v24m-55-54 82-44m-66 53 82-44m-66 53 82-44M453 291v-12l43 24v12m27 4v-16l56-30v16" fill="none"/>
+              <text x="509" y="369">Subterranean Lab</text>
+            </g>
+            <g text-anchor="middle" fill="#C4C7D4" font-size="19" font-weight="700">
+              <text x="57" y="42">N</text><path d="M57 50 43 91l14-10 14 10Z"/>
+              <path d="M320 441v-74m-9 10 9-10 9 10m-35 45v-12h52v12" fill="none" stroke="currentColor" stroke-width="3"/>
+              <text x="320" y="467">Acceso</text>
+            </g>
+          </svg>
+          <div class="inspector">
+            <h3 id="stage-name" aria-live="polite"></h3>
+            <p id="rig"></p>
+            <div class="density"><span id="occupancy"></span><strong id="percent"></strong></div>
+            <meter id="meter" min="0" max="100" aria-label="Ocupación"></meter>
+            <div id="walks"></div>
+            <div class="upcoming"><span id="next"></span><strong id="clock" role="timer"></strong></div>
+            <p class="note" id="simulation"></p>
+            <a class="button primary" id="stage-link" href="#lineup">Ver en el cartel<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="pases" aria-labelledby="pass-title">
+      <h2 id="pass-title">Pases</h2>
+      <form id="booking" class="passes">
+        <fieldset id="tiers"><legend class="sr">Tipo de pase</legend></fieldset>
+        <div class="checkout">
+          <h3 id="choice"></h3>
+          <label id="pass-day">Día de acceso<select name="day"></select></label>
+          <div class="quantity">Cantidad
+            <div class="stepper">
+              <button type="button" class="icon-button" data-step="-1" aria-label="Reducir cantidad"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <output id="quantity" aria-label="Cantidad de pases">1</output>
+              <button type="button" class="icon-button" data-step="1" aria-label="Aumentar cantidad"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+            </div>
+          </div>
+          <div class="total">Total <output id="price" aria-live="polite"></output></div>
+          <button class="button primary" type="submit">Confirmar reserva<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="note">Simulación de reserva. No se realizan cobros ni se emiten entradas.</p>
+        </div>
+      </form>
+      <div id="receipt" hidden tabindex="-1">
+        <h3>Reserva de prueba confirmada</h3>
+        <p id="summary"></p><p>Código de reserva <strong id="code"></strong></p>
+        <button class="button ghost" id="restart">Nueva reserva</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer">
+      <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#solar"/></svg>SOLARIS</a>
+      <p>14–16 Noviembre 2026 · 24 sets en 3 escenarios<br>Parque Industrial del Sur · Buenos Aires (34.60° S, 58.38° O aprox.)</p>
+      <a href="../index.html"><svg aria-hidden="true"><use href="#arrow"/></svg>Megacurso Hub</a>
+    </div>
+  </footer>
+
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-box">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Mi Itinerario</h2>
+        <button id="dismiss" class="icon-button" autofocus aria-label="Cerrar itinerario"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <p id="stats" aria-live="polite"></p>
+      <div id="saved"></div>
+      <div class="exports">
+        <div>
+          <button id="copy-btn" class="button primary"><svg aria-hidden="true"><use href="#copy"/></svg>Copiar Resumen</button>
+          <button id="download-btn" class="button ghost"><svg aria-hidden="true"><use href="#download"/></svg>Descargar .TXT</button>
+        </div>
+        <textarea id="manual" readonly hidden aria-label="Selecciona y copia el resumen"></textarea>
+        <button id="clear">Limpiar</button>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" popover="manual"></div>
+</body>
+</html>

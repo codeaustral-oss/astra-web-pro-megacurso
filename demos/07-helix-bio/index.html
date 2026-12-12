@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F9FB">
+  <title>HelixBio — Clinical Genomics Workbench</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='1.5'%3E%3Cpath d='M5 1C5 12 19 12 19 23M19 1C19 12 5 12 5 23M6 5H18M6 19H18'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="dna" viewBox="0 0 24 24">
+      <path d="M5 1c0 11 14 11 14 22M19 1C19 12 5 12 5 23M6 4h12M8 8h8M8 16h8M6 20h12"/>
+    </symbol>
+    <symbol id="target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/>
+      <path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M7 9l5-5 5 5m-10 6 5 5 5-5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="M10.4 4a1.9 1.9 0 0 1 3.2 0l8.1 14a1.9 1.9 0 0 1-1.6 3H3.9a1.9 1.9 0 0 1-1.6-3zM12 9v4m0 4v.1"/></symbol>
+  </svg>
+  <a class="skip" href="#variant-cohort">Skip to variant cohort</a>
+  <header>
+    <div class="wrap header-inner">
+      <a href="#sequence-locus" class="brand" aria-label="HelixBio home">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#dna"/></svg>HELIXBIO
+      </a>
+      <span class="case"><span class="dot"></span>Case HX-2026-0418 <span>· GRCh38.p14</span></span>
+      <nav id="nav" aria-label="Workbench">
+        <a href="#sequence-locus" aria-current="location">Helix Locus</a>
+        <a href="#variant-cohort">Variant Cohort</a>
+        <a href="#dosage-simulator">Dosage Simulator</a>
+        <a href="#validation">Validation</a>
+      </nav>
+      <button id="export" class="primary" aria-label="Export Report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        <span>Export Report</span>
+      </button>
+      <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="sequence-locus" aria-labelledby="title">
+      <div class="command">
+        <h1 id="title">Clinical genomics, resolved to the <span>single base pair.</span></h1>
+        <p>Explore four genomic loci, review variant evidence, and simulate genotype-guided therapy for a synthetic case.</p>
+        <div id="loci" role="group" aria-label="Select a locus"></div>
+        <dl class="telemetry">
+          <div><dt>Mean Depth</dt><dd>30.4×</dd></div>
+          <div><dt>Q30 Bases</dt><dd>99.82%</dd></div>
+          <div><dt>Flagged Loci</dt><dd>12</dd></div>
+          <div><dt>STAT TAT</dt><dd>72h</dd></div>
+        </dl>
+      </div>
+      <div class="instrument panel">
+        <div class="instrument-head">
+          <strong><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#target"/></svg><span id="coordinates"></span></strong>
+          <span class="sequence" title="Illustrative reference sequence">5'-ATGGATTTATCTGCTCTTC-3'</span>
+        </div>
+        <div class="stage">
+          <canvas id="helix" tabindex="0" role="img" aria-label="Rotating double helix with four selectable loci. Use the locus buttons to select a gene, arrow keys to orbit, and space to toggle rotation.">Use the four locus buttons to explore the helix.</canvas>
+        </div>
+        <div class="transport">
+          <button id="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pause"/></svg><span>Pause</span></button>
+          <button id="reset-view"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#reset"/></svg>Reset View</button>
+          <span class="hint">Move cursor to tilt · Click highlighted locus to inspect</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="variant-cohort">
+      <section class="cohort panel" aria-labelledby="cohort-title">
+        <div class="filters">
+          <div class="line">
+            <h2 id="cohort-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11"/></svg>Cohort Variant Interpretation</h2>
+            <span id="results" role="status"></span>
+          </div>
+          <div class="fields">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="M15.5 15.5 21 21"/></svg>
+              <input type="search" id="variant-search" aria-label="Search by gene, HGVS, rsID or condition" placeholder="Search gene, HGVS, rsID or condition…" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="select">
+              <select id="panel-filter" aria-label="Clinical panel">
+                <option>All Panels</option><option>Oncology</option><option>Neurology</option>
+                <option>Pharmacogenomics</option><option>Cardiology</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg>
+            </label>
+          </div>
+          <div id="classes" class="segments" role="group" aria-label="Pathogenicity"></div>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Variant table, scroll horizontally for all columns" tabindex="0">
+          <table aria-labelledby="cohort-title">
+            <thead><tr id="columns"></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="empty" hidden>
+          <p>No variants match these filters.</p>
+          <button class="primary" id="clear">Reset filters</button>
+        </div>
+        <div class="table-note">Synthetic classifications and measurements for this case only.</div>
+      </section>
+
+      <aside id="inspector" aria-label="Selected variant and dosage simulator" tabindex="0">
+        <section class="panel evidence" id="evidence" tabindex="-1" aria-labelledby="evidence-title">
+          <div class="dossier">
+            <div class="line">
+              <h2 id="evidence-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21H5V3h10l4 4v4M14 3v5h5M8 9h3m-3 4h2"/><circle cx="16" cy="16" r="4"/><path d="M19 19l3 3"/></svg>Clinical Evidence</h2>
+              <span id="specialty"></span>
+            </div>
+            <div class="line identity" aria-live="polite">
+              <h3><span id="gene"></span> <span id="hgvs"></span></h3>
+              <span id="badge"></span>
+            </div>
+            <p id="locus-detail" class="mono"></p>
+            <p id="outside-filter" hidden>Selected variant is outside the current filters.</p>
+            <div class="evidence-line"><span>ClinVar</span><strong id="review"></strong></div>
+            <div class="evidence-line"><span>ACMG</span><div id="codes"></div></div>
+            <div class="meters">
+              <div><div class="line">VAF <strong id="vaf"></strong></div><meter id="fraction" aria-label="Variant allele fraction" max="100"></meter></div>
+              <div><div class="line">Read Depth <strong id="dp"></strong></div><meter id="depth" aria-label="Read depth" max="200"></meter></div>
+            </div>
+            <p id="interpretation"></p>
+          </div>
+          <div class="response">
+            <h3>Biomarker Response <span class="sample">Simulated</span></h3>
+            <div class="legend">
+              <span>Genotype-Guided Protocol</span><span>Standard Protocol</span><span>Reference Wild-Type</span>
+            </div>
+            <svg id="curve" viewBox="0 0 460 220" tabindex="0" role="slider" aria-label="Inspect event-free survival by month" aria-valuemin="0" aria-valuemax="60" aria-valuenow="36"></svg>
+            <div id="readout" class="mono"></div>
+          </div>
+        </section>
+
+        <section id="dosage-simulator" class="panel" aria-labelledby="dose-title">
+          <div class="line">
+            <h2 id="dose-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h10m4 0h2"/><circle cx="11" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg>Dosage Protocol Simulator</h2>
+            <strong class="mono" id="dose-gene"></strong>
+          </div>
+          <p class="notice">Training scenario only. These calculations cannot guide patient care or prescribing.</p>
+          <div class="ranges">
+            <label for="age">Patient Age <output for="age" id="age-value"></output></label>
+            <input id="age" type="range" min="25" max="85" value="52">
+            <label for="weight">Body Weight <output for="weight" id="weight-value"></output></label>
+            <input id="weight" type="range" min="45" max="125" value="72">
+            <label for="egfr">Renal eGFR <output for="egfr" id="egfr-value"></output></label>
+            <input id="egfr" type="range" min="25" max="120" value="90">
+          </div>
+          <fieldset>
+            <legend>Zygosity / Diplotype</legend>
+            <div class="segments" id="zygosity">
+              <button aria-pressed="true">Heterozygous</button>
+              <button aria-pressed="false">Homozygous</button>
+              <button aria-pressed="false">Wild-Type</button>
+            </div>
+          </fieldset>
+          <div class="simulation" aria-live="polite">
+            <div class="line"><strong>Simulated regimen</strong><a id="source" target="_blank" rel="noopener noreferrer">Drug label<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+            <div class="line drug"><strong id="drug"></strong><strong id="dose"></strong></div>
+            <p id="reason"></p>
+            <div class="line">Therapeutic AUC (% of target) <strong id="auc"></strong></div>
+            <div class="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#alert"/></svg><div><strong>Clinical safety alert</strong><p id="warning"></p></div></div>
+          </div>
+          <details><summary>How the simulation works</summary>
+            <p>The dose examples illustrate different protocols. A single variant cannot establish eligibility. The model uses eGFR as a scenario switch, never as a measured creatinine clearance.</p>
+            <p>Relative exposure starts at 100%. The synthetic index adds 0.25 points per year above 52, 0.35 per kg below 72 and 0.4 per eGFR unit below 90. Changes in the other direction subtract points. Homozygous scenarios add 5 points and wild-type scenarios subtract 5. Amber marks values outside 80–120%. This model has no clinical validation.</p>
+          </details>
+        </section>
+        <a class="back" href="#variant-cohort">Back to cohort</a>
+      </aside>
+    </div>
+
+    <section id="validation" class="panel" aria-labelledby="validation-title">
+      <div class="line">
+        <h2 id="validation-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5zM8 11l3 3 5-5"/></svg>Analytical Validation</h2>
+        <span class="sample">Illustrative laboratory specifications</span>
+      </div>
+      <dl>
+        <div><dt>Analytical Sensitivity</dt><dd>99.94% SNV / 98.87% Indel</dd></div>
+        <div><dt>Positive Predictive Value</dt><dd>99.91%</dd></div>
+        <div><dt>Accreditation</dt><dd>CAP #8941204 · CLIA · ISO 15189</dd></div>
+        <div><dt>Reference Assembly</dt><dd>GRCh38.p14 / ClinVar 2026.03</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#dna"/></svg>HelixBio · Clinical Genomics Workbench</span>
+    <span>Synthetic case · For training only</span>
+  </footer>
+  <div id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+if [[ $# -lt 1 || $# -gt 2 ]]; then
+    echo "Usage: run-astra-high read-only|workspace-write [task; omit to read stdin]" >&2
+    exit 2
+fi
+sandbox_mode=$1
+if [[ $# -eq 2 ]]; then task=$2; else task=$(cat); fi
+codex="/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+export PATH="${codex%/*}:$PATH"
+unset OPENAI_API_KEY CODEX_API_KEY OPENAI_BASE_URL
+if ! "$codex" login status 2>&1 | /usr/bin/grep -Fxq 'Logged in using ChatGPT'; then
+    echo "ChatGPT login unavailable to codex CLI." >&2
+    exit 1
+fi
+printf '%s\n' "$task" | "$codex" exec --ignore-user-config --ephemeral --skip-git-repo-check \
+    --cd "$PWD" --model gpt-6.3-astra --sandbox "$sandbox_mode" \
+    -c 'approval_policy="never"' -c 'forced_login_method="chatgpt"' -c 'model_reasoning_effort="high"' -
