@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import shutil
 import struct
@@ -104,7 +105,9 @@ TEXT_FIXES_MEGA: list[tuple[str, str]] = [
     (r"\bskill\s+impec[áa]ble\b", "skill impeccable"),
     (r"\bskill\s+impec[áa]vel\b", "skill impeccable"),
     (r"\b(?:[Ss]kill\s*[.,]?\s*p?md|SKL-MD|skill\s+punto\s+md|skill\s+ponto\s+md)\b", "SKILL.md"),
+    (r"\b[sd]ein\s*\.?\s*md\b", "DESIGN.md"),
     (r"\b(?:design\s+punto\s+md|design\s+ponto\s+md|design\s*[.,]?\s*md)\b", "DESIGN.md"),
+    (r"\b[Aa][Dd][Aa][Pp]\b", "adapt"),
     (r"\b(?:index\s+punto\s+html|index\s+ponto\s+html)\b", "index.html"),
     (r"\b(?:styles\s+punto\s+css|styles\s+ponto\s+css)\b", "styles.css"),
     (r"\b(?:app\s+punto\s+js|app\s+ponto\s+js)\b", "app.js"),
@@ -162,8 +165,13 @@ TEXT_FIXES_MEGA: list[tuple[str, str]] = [
 
 
 def run_cmd(cmd: list[str], heavy: bool = False) -> None:
+    env = os.environ.copy()
+    hf_cache = "/Users/gerardo/Projects/video-studio/.hf_cache"
+    os.makedirs(hf_cache, exist_ok=True)
+    env["HF_HOME"] = hf_cache
+    env["HUGGINGFACE_HUB_CACHE"] = f"{hf_cache}/hub"
     full = (["python3", str(GUARD), "run", "--"] + cmd) if heavy else cmd
-    subprocess.run(full, check=True)
+    subprocess.run(full, check=True, env=env)
 
 
 def font_sans(size: int) -> ImageFont.FreeTypeFont:
@@ -187,6 +195,73 @@ def hex_to_rgb(h: str) -> tuple[int, int, int]:
     if len(s) != 6:
         return (108, 214, 66)
     return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
+
+
+def blend_rgb(fg: tuple[int, int, int], bg: tuple[int, int, int], alpha: float) -> tuple[int, int, int]:
+    """Pre-blend fg over bg so opaque RGB/RGBA fills never drop alpha during .convert('RGB')."""
+    a = max(0.0, min(1.0, alpha))
+    return (
+        int(round(fg[0] * a + bg[0] * (1.0 - a))),
+        int(round(fg[1] * a + bg[1] * (1.0 - a))),
+        int(round(fg[2] * a + bg[2] * (1.0 - a))),
+    )
+
+
+def pick_ui_accent(palette: list[tuple[str, str]]) -> tuple[int, int, int]:
+    """Pick a luminous accent from the lesson palette (high contrast on dark studio surfaces)."""
+    candidates = [hex_to_rgb(hx) for _, hx in palette[2:]] + [hex_to_rgb(hx) for _, hx in palette[:2]]
+    for rgb in candidates:
+        lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255.0
+        if lum >= 0.30:
+            return rgb
+    return (108, 214, 66)
+
+
+def fit_single_line(text: str, font: ImageFont.FreeTypeFont, max_w: int, draw: ImageDraw.ImageDraw) -> str:
+    """Fit text into max_w without ever cutting mid-word; ellipsize cleanly at word boundary if needed."""
+    if draw.textlength(text, font=font) <= max_w:
+        return text
+    words = text.split()
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if draw.textlength(cand + "…", font=font) <= max_w:
+            cur = cand
+        else:
+            break
+    if cur:
+        return cur + "…"
+    # Single very long token (e.g. URL/path): trim with ellipsis
+    out = text
+    while len(out) > 4 and draw.textlength(out + "…", font=font) > max_w:
+        out = out[:-1]
+    return out + "…"
+
+
+def wrap_url_lines(url: str, font: ImageFont.FreeTypeFont, max_w: int, draw: ImageDraw.ImageDraw, max_lines: int = 2) -> list[str]:
+    """Display clean URL (without https://) wrapped cleanly at '/' boundaries to fit inside its card."""
+    clean = re.sub(r"^https?://", "", url.strip())
+    if draw.textlength(clean, font=font) <= max_w:
+        return [clean]
+    parts = clean.split("/")
+    lines: list[str] = []
+    cur = ""
+    for idx, part in enumerate(parts):
+        seg = part if idx == 0 else "/" + part
+        cand = cur + seg
+        if draw.textlength(cand, font=font) <= max_w:
+            cur = cand
+        else:
+            if cur:
+                lines.append(cur)
+                if len(lines) >= max_lines - 1:
+                    rem = "".join(("/" + p) for p in parts[idx:]) if idx > 0 else clean
+                    lines.append(fit_single_line(rem, font, max_w, draw))
+                    return lines
+            cur = seg
+    if cur and len(lines) < max_lines:
+        lines.append(fit_single_line(cur, font, max_w, draw))
+    return lines
 
 
 def clean_subtitle_text(text: str) -> str:
@@ -278,48 +353,58 @@ def ease_out(x: float) -> float:
 
 
 def draw_studio_backdrop(accent_rgb: tuple[int, int, int] = (108, 214, 66)) -> Image.Image:
+    """Render deep dark-slate studio canvas with properly alpha-composited subtle architectural grid."""
     bg = Image.new("RGBA", (W, H), (10, 13, 21, 255))
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    gd.ellipse([-140, -180, 920, 620], fill=(*accent_rgb, 42))
-    gd.ellipse([W - 860, H - 560, W + 240, H + 260], fill=(59, 130, 246, 46))
+    gd.ellipse([-140, -180, 920, 620], fill=(*accent_rgb, 34))
+    gd.ellipse([W - 860, H - 560, W + 240, H + 260], fill=(59, 130, 246, 38))
     glow = glow.filter(ImageFilter.GaussianBlur(150))
     bg = Image.alpha_composite(bg, glow)
-    dr = ImageDraw.Draw(bg)
+
+    # Proper RGBA alpha_composite for ultra-subtle grid lines (never overwritten onto opaque canvas)
+    grid = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gdr = ImageDraw.Draw(grid)
     for gx in range(0, W, 96):
-        dr.line([(gx, 0), (gx, H)], fill=(255, 255, 255, 7), width=1)
+        gdr.line([(gx, 0), (gx, H)], fill=(255, 255, 255, 10), width=1)
     for gy in range(0, H, 96):
-        dr.line([(0, gy), (W, gy)], fill=(255, 255, 255, 7), width=1)
-    return bg
+        gdr.line([(0, gy), (W, gy)], fill=(255, 255, 255, 10), width=1)
+    return Image.alpha_composite(bg, grid)
 
 
 def draw_chapter_header(dr: ImageDraw.ImageDraw, ch_num: int, ch_label: str, lesson_title: str, accent_rgb: tuple[int, int, int]) -> None:
     f_badge = font_mono(19)
-    f_title = font_sans(28)
+    f_title = font_sans(27)
     pill_txt = f"0{ch_num} / 07 · {ch_label.upper()}"
     tw = dr.textlength(pill_txt, font=f_badge)
-    px, py = 64, 42
-    dr.rounded_rectangle([px, py, px + int(tw) + 34, py + 38], radius=10, fill=(17, 24, 39, 225), outline=(*accent_rgb, 180), width=1)
-    dr.text((px + 17, py + 8), pill_txt, font=f_badge, fill=(*accent_rgb, 255))
-    dr.text((px + int(tw) + 58, py + 4), lesson_title[:64], font=f_title, fill=(226, 232, 240, 235))
+    px, py = 64, 40
+    pill_w = int(tw) + 36
+    pill_bg = (16, 22, 34, 255)
+    pill_outline = (*blend_rgb(accent_rgb, (16, 22, 34), 0.55), 255)
+    dr.rounded_rectangle([px, py, px + pill_w, py + 40], radius=10, fill=pill_bg, outline=pill_outline, width=1)
+    dr.text((px + 18, py + 9), pill_txt, font=f_badge, fill=(*accent_rgb, 255))
+    title_x = px + pill_w + 26
+    max_title_w = W - title_x - 64
+    dr.text((title_x, py + 5), fit_single_line(lesson_title, f_title, max_title_w, dr), font=f_title, fill=(226, 232, 240, 255))
 
 
 def wrap_lines(text: str, font: ImageFont.FreeTypeFont, max_w: int, draw: ImageDraw.ImageDraw, max_lines: int = 20) -> list[str]:
     words = text.split()
     lines: list[str] = []
     cur = ""
-    for w in words:
+    for idx, w in enumerate(words):
         cand = f"{cur} {w}".strip()
         if draw.textlength(cand, font=font) <= max_w:
             cur = cand
         else:
             if cur:
+                if len(lines) == max_lines - 1:
+                    lines.append(fit_single_line(cur + " " + w, font, max_w, draw))
+                    return lines
                 lines.append(cur)
             cur = w
-            if len(lines) >= max_lines - 1:
-                break
     if cur and len(lines) < max_lines:
-        lines.append(cur)
+        lines.append(fit_single_line(cur, font, max_w, draw))
     return lines
 
 
@@ -425,22 +510,27 @@ def extract_real_code_snippet(demo_dir: Path, highlight: dict[str, Any], window_
 
     start = max(0, best_line - 2)
     end = min(len(raw_lines), start + window_lines)
-    snippet = [ln.replace("\t", "  ")[:86] for ln in raw_lines[start:end]]
+    snippet = [ln.replace("\t", "  ") for ln in raw_lines[start:end]]
     return (target.name, start + 1, snippet)
 
 
-def read_design_md_excerpt(demo_dir: Path, max_lines: int = 7) -> list[str]:
+def read_design_md_excerpt(demo_dir: Path, max_lines: int = 6) -> list[str]:
     dm = demo_dir / "DESIGN.md"
     if not dm.exists():
         return []
     out: list[str] = []
     for ln in dm.read_text(encoding="utf-8", errors="replace").splitlines():
         s = ln.strip()
-        if not s or s.startswith("```") or s.startswith("---"):
+        if not s or s.startswith("```") or s.startswith("---") or s.startswith("|"):
             continue
-        s = re.sub(r"^#+\s*", "", s).replace("**", "").replace("`", "")
-        if len(s) >= 12:
-            out.append(s[:88])
+        is_heading = s.startswith("#")
+        s = re.sub(r"^#+\s*", "", s)
+        s = re.sub(r"^[-*]\s+", "", s).replace("**", "").replace("*", "").replace("`", "").strip()
+        # Prefer substantive lines over short bare headings like "Visual world"
+        if is_heading and len(s) < 28:
+            continue
+        if len(s) >= 22:
+            out.append(s)
         if len(out) >= max_lines:
             break
     return out
@@ -579,9 +669,9 @@ def _compose_with_wm(src_video: Path, wm_png: Path, dur: float, dst: Path) -> Pa
 def render_ch1_visual_world(lang: str, lesson: dict[str, Any], dur: float, wm_png: Path, work: Path, dst: Path) -> Path:
     """Ch 1: Editorial Design System & Visual World Board using real DESIGN.md tokens, swatches & hero screenshot."""
     demo_dir = DEMOS_DIR / lesson["demo_slug"]
-    accent_rgb = hex_to_rgb(lesson["palette"][2][1]) if len(lesson["palette"]) > 2 else (108, 214, 66)
+    accent_rgb = pick_ui_accent(lesson["palette"])
     base_bg = draw_studio_backdrop(accent_rgb)
-    design_notes = read_design_md_excerpt(demo_dir, max_lines=5)
+    design_notes = read_design_md_excerpt(demo_dir, max_lines=4)
 
     # Load real hero screenshot if available
     hero_path = QA_DIR / lesson["demo_slug"] / "hero.png"
@@ -590,81 +680,91 @@ def render_ch1_visual_world(lang: str, lesson: dict[str, Any], dur: float, wm_pn
     hero_img: Image.Image | None = None
     if hero_path.exists():
         im = Image.open(hero_path).convert("RGB")
-        # Crop top 16:10 hero region cleanly
         crop_h = min(im.height, int(im.width * 10 / 16))
-        hero_img = im.crop((0, 0, im.width, crop_h)).resize((880, 550), Image.Resampling.LANCZOS)
+        hero_img = im.crop((0, 0, im.width, crop_h)).resize((876, 548), Image.Resampling.LANCZOS)
 
-    # Pre-render static high-craft studio board (then animate smooth reveal + Ken Burns pan via ffmpeg!)
     board = base_bg.copy()
     dr = ImageDraw.Draw(board)
     draw_chapter_header(dr, 1, lesson["chapters"][0]["label"], lesson["title"], accent_rgb)
 
+    card_bg = (15, 20, 31, 255)
+    card_border = (42, 52, 72, 255)
+    accent_border = (*blend_rgb(accent_rgb, (15, 20, 31), 0.38), 255)
+
     # Left Column: Design Brief & Tokens (safe above y=750 for mobile-safe subtitles at y=765!)
     lx = 64
-    f_kicker = font_mono(18)
-    f_h1 = font_sans(44)
-    f_sub = font_sans(22)
+    f_kicker = font_mono(17)
+    f_h1 = font_sans(42)
+    f_sub = font_sans(20)
     f_sw = font_mono(16)
 
     mode_lbl = f"IMPECCABLE MODE · {lesson['mode'].upper()}"
-    dr.text((lx, 118), mode_lbl, font=f_kicker, fill=(*accent_rgb, 255))
+    dr.text((lx, 114), mode_lbl, font=f_kicker, fill=(*accent_rgb, 255))
     title_lines = wrap_lines(lesson["title"], f_h1, 860, dr, max_lines=2)
-    ty = 152
+    ty = 146
     for tl in title_lines:
         dr.text((lx, ty), tl, font=f_h1, fill=(248, 250, 252, 255))
-        ty += 54
+        ty += 52
 
-    # Palette swatches row
-    sw_y = ty + 24
-    dr.text((lx, sw_y), "COLOR SYSTEM · DESIGN.MD", font=f_kicker, fill=(148, 163, 184, 255))
-    sw_y += 30
-    sw_w = 160
+    # Palette swatches row inside crisp opaque dark card
+    sw_box_y = ty + 14
+    dr.rounded_rectangle([lx, sw_box_y, lx + 868, sw_box_y + 162], radius=16, fill=card_bg, outline=card_border, width=1)
+    dr.text((lx + 22, sw_box_y + 14), "COLOR SYSTEM · DESIGN.MD", font=f_kicker, fill=(148, 163, 184, 255))
+    sw_y = sw_box_y + 44
+    sw_w = 152
     for idx, (sw_name, sw_hex) in enumerate(lesson["palette"][:5]):
-        sx = lx + idx * (sw_w + 14)
+        sx = lx + 22 + idx * (sw_w + 16)
         rgb = hex_to_rgb(sw_hex)
-        dr.rounded_rectangle([sx, sw_y, sx + sw_w, sw_y + 72], radius=12, fill=(*rgb, 255), outline=(255, 255, 255, 55), width=1)
-        dr.text((sx + 4, sw_y + 80), sw_hex.upper(), font=f_sw, fill=(241, 245, 249, 255))
-        dr.text((sx + 4, sw_y + 102), sw_name[:18], font=font_sans(15), fill=(148, 163, 184, 255))
+        dr.rounded_rectangle([sx, sw_y, sx + sw_w, sw_y + 62], radius=10, fill=(*rgb, 255), outline=(66, 78, 98, 255), width=1)
+        dr.text((sx + 2, sw_y + 70), sw_hex.upper(), font=f_sw, fill=(241, 245, 249, 255))
+        dr.text((sx + 2, sw_y + 92), fit_single_line(sw_name, font_sans(15), sw_w, dr), font=font_sans(15), fill=(148, 163, 184, 255))
 
-    # Typography specimen card
-    tp_y = sw_y + 142
-    dr.rounded_rectangle([lx, tp_y, lx + 860, tp_y + 128], radius=16, fill=(17, 23, 35, 225), outline=(255, 255, 255, 28), width=1)
-    dr.text((lx + 24, tp_y + 16), "TYPOGRAPHY SPECIMEN", font=f_kicker, fill=(147, 197, 253, 255))
+    # Typography specimen card (opaque)
+    tp_y = sw_box_y + 178
+    dr.rounded_rectangle([lx, tp_y, lx + 868, tp_y + 116], radius=16, fill=card_bg, outline=card_border, width=1)
+    dr.text((lx + 22, tp_y + 14), "TYPOGRAPHY SPECIMEN", font=f_kicker, fill=(147, 197, 253, 255))
     typo = lesson["typography"]
     cols = [("DISPLAY", typo["display"]), ("BODY", typo["body"]), ("MONO", typo["mono"])]
     for ci, (k, v) in enumerate(cols):
-        cx = lx + 24 + ci * 278
-        dr.text((cx, tp_y + 46), k, font=font_mono(15), fill=(148, 163, 184, 255))
-        dr.text((cx, tp_y + 72), v[:22], font=font_sans(26), fill=(248, 250, 252, 255))
+        cx = lx + 22 + ci * 282
+        dr.text((cx, tp_y + 42), k, font=font_mono(14), fill=(148, 163, 184, 255))
+        dr.text((cx, tp_y + 66), fit_single_line(v, font_sans(25), 268, dr), font=font_sans(25), fill=(248, 250, 252, 255))
 
-    # DESIGN.md live notes card
-    dn_y = tp_y + 148
+    # DESIGN.md live notes card (opaque, word-wrapped cleanly — zero mid-word cuts!)
+    dn_y = tp_y + 132
     if dn_y < 690:
-        dr.rounded_rectangle([lx, dn_y, lx + 860, 742], radius=16, fill=(15, 20, 31, 215), outline=(*accent_rgb, 65), width=1)
+        dr.rounded_rectangle([lx, dn_y, lx + 868, 744], radius=16, fill=card_bg, outline=accent_border, width=1)
         lbl_dm = "DESIGN.MD · EXTRAÍDO DEL PROYECTO" if lang == "es" else "DESIGN.MD · EXTRAÍDO DO PROJETO"
         dr.text((lx + 22, dn_y + 14), lbl_dm, font=font_mono(15), fill=(*accent_rgb, 255))
         notes = design_notes if design_notes else [
             f"Demo: demos/{lesson['demo_slug']}/DESIGN.md",
-            f"Mode: {lesson['mode']} · Zero generic fallback",
-            f"Fonts: {typo['display']} + {typo['body']} + {typo['mono']}",
+            f"Mode: {lesson['mode']} · Product-specific visual world",
+            f"Typography: {typo['display']} + {typo['body']} + {typo['mono']}",
         ]
         ny = dn_y + 42
-        for n in notes[:3]:
-            if ny < 718:
-                dr.text((lx + 22, ny), f"• {n[:76]}", font=f_sub, fill=(203, 213, 225, 255))
-                ny += 30
+        for n in notes:
+            wrapped = wrap_lines(n, f_sub, 804, dr, max_lines=2)
+            for wi, wln in enumerate(wrapped):
+                if ny + 26 > 736:
+                    break
+                prefix = "• " if wi == 0 else "  "
+                dr.text((lx + 22, ny), prefix + wln, font=f_sub, fill=(203, 213, 225, 255))
+                ny += 27
+            ny += 4
+            if ny + 26 > 736:
+                break
 
-    # Right Column: Framed Hero Preview
-    rx, ry, rw, rh = 968, 128, 888, 614
-    dr.rounded_rectangle([rx, ry, rx + rw, ry + rh], radius=20, fill=(15, 20, 30, 240), outline=(255, 255, 255, 42), width=2)
-    # Browser chrome bar
-    dr.rounded_rectangle([rx + 2, ry + 2, rx + rw - 2, ry + 42], radius=18, fill=(24, 30, 44, 255))
+    # Right Column: Framed Hero Preview (opaque dark browser shell)
+    rx, ry, rw, rh = 964, 128, 892, 616
+    dr.rounded_rectangle([rx, ry, rx + rw, ry + rh], radius=20, fill=(14, 18, 28, 255), outline=(52, 64, 86, 255), width=2)
+    dr.rounded_rectangle([rx + 2, ry + 2, rx + rw - 2, ry + 44], radius=18, fill=(22, 28, 42, 255))
+    dr.rectangle([rx + 2, ry + 24, rx + rw - 2, ry + 44], fill=(22, 28, 42, 255))
     for di, dc in enumerate([(251, 113, 133), (251, 191, 36), (52, 211, 153)]):
-        dr.ellipse([rx + 20 + di * 22, ry + 15, rx + 32 + di * 22, ry + 27], fill=(*dc, 255))
-    dr.text((rx + 104, ry + 12), f"aulasdeia.com/demos/astra-web-pro/{lesson['demo_slug']}/", font=font_mono(15), fill=(148, 163, 184, 255))
+        dr.ellipse([rx + 20 + di * 22, ry + 16, rx + 32 + di * 22, ry + 28], fill=(*dc, 255))
+    dr.text((rx + 104, ry + 13), f"aulasdeia.com/demos/astra-web-pro/{lesson['demo_slug']}/", font=font_mono(15), fill=(148, 163, 184, 255))
 
     if hero_img is not None:
-        board.paste(hero_img, (rx + 4, ry + 48))
+        board.paste(hero_img, (rx + 8, ry + 54))
     else:
         dr.text((rx + 60, ry + 260), f"{lesson['demo_slug']}", font=font_sans(44), fill=(*accent_rgb, 255))
         dr.text((rx + 60, ry + 320), lesson["mode"], font=font_mono(24), fill=(203, 213, 225, 255))
@@ -702,15 +802,20 @@ def render_prompt_terminal_scene(
     dst: Path,
 ) -> Path:
     """Ch 2 & Ch 3: Real GPT-6.3 Astra High terminal session with char-by-char prompt typing + execution output."""
-    accent_rgb = hex_to_rgb(lesson["palette"][2][1]) if len(lesson["palette"]) > 2 else (108, 214, 66)
+    accent_rgb = pick_ui_accent(lesson["palette"])
     base_bg = draw_studio_backdrop(accent_rgb)
     wm = Image.open(wm_png).convert("RGBA")
+
+    card_bg = (14, 19, 30, 255)
+    inner_bg = (21, 28, 43, 255)
+    card_border = (42, 53, 74, 255)
+    accent_border = (*blend_rgb(accent_rgb, (14, 19, 30), 0.40), 255)
 
     prompt_txt = lesson[prompt_key]
     slug = lesson["demo_slug"]
     log_file = LOGS_DIR / f"{slug}-p{1 if ch_num == 2 else 2}.log"
     if log_file.exists():
-        exec_lines = [ln.strip()[:82] for ln in log_file.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()][:8]
+        exec_lines = [ln.strip() for ln in log_file.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()][:7]
     elif ch_num == 2:
         exec_lines = [
             f"$ ./scripts/run-astra-high workspace-write  # gpt-6.3-astra (reasoning=high)",
@@ -722,7 +827,7 @@ def render_prompt_terminal_scene(
             f"[ok] Base architecture verified cleanly in demos/{slug}/",
         ]
     else:
-        hl_titles = [h["title"][:64] for h in lesson["code_highlights"]]
+        hl_titles = [h["title"] for h in lesson["code_highlights"]]
         exec_lines = [
             f"$ ./scripts/run-astra-high workspace-write  # Turn 2 · Interactive Engineering",
             f"[astra-high] Reading demos/{slug}/DESIGN.md + index.html + app.js...",
@@ -733,32 +838,31 @@ def render_prompt_terminal_scene(
             f"[ok]    Interactive product ready for Chrome QA & walkthrough",
         ]
 
-    # Pre-render static background + header + terminal chrome + right-side architecture panel
+    # Pre-render opaque terminal chrome + right-side architecture panel (zero grid bleed!)
     static_canvas = base_bg.copy()
     sdr = ImageDraw.Draw(static_canvas)
     draw_chapter_header(sdr, ch_num, lesson["chapters"][ch_num - 1]["label"], lesson["title"], accent_rgb)
 
-    # Terminal window (left/center, y=108..742 safe above y=765 subtitles!)
     tx, ty, tw, th = 64, 108, 1220, 636
-    sdr.rounded_rectangle([tx, ty, tx + tw, ty + th], radius=18, fill=(13, 17, 26, 246), outline=(255, 255, 255, 36), width=2)
+    sdr.rounded_rectangle([tx, ty, tx + tw, ty + th], radius=18, fill=(13, 17, 26, 255), outline=(48, 60, 82, 255), width=2)
     sdr.rounded_rectangle([tx + 2, ty + 2, tx + tw - 2, ty + 46], radius=16, fill=(22, 28, 42, 255))
+    sdr.rectangle([tx + 2, ty + 24, tx + tw - 2, ty + 46], fill=(22, 28, 42, 255))
     for di, dc in enumerate([(251, 113, 133), (251, 191, 36), (52, 211, 153)]):
         sdr.ellipse([tx + 22 + di * 24, ty + 16, tx + 35 + di * 24, ty + 29], fill=(*dc, 255))
     sdr.text((tx + 114, ty + 13), f"Codex CLI · GPT-6.3 Astra High · demos/{slug}", font=font_mono(16), fill=(148, 163, 184, 255))
 
-    # Right sidebar: Architecture / Deliverables card
+    # Right sidebar: Architecture / Deliverables card (opaque)
     rx, ry, rw, rh = 1316, 108, 540, 636
-    sdr.rounded_rectangle([rx, ry, rx + rw, ry + rh], radius=18, fill=(15, 21, 33, 232), outline=(*accent_rgb, 80), width=1)
+    sdr.rounded_rectangle([rx, ry, rx + rw, ry + rh], radius=18, fill=card_bg, outline=accent_border, width=1)
     side_hdr = "ARQUITECTURA · PROMPT 1" if (lang == "es" and ch_num == 2) else (
         "INGENIERÍA · PROMPT 2" if (lang == "es" and ch_num == 3) else (
             "ARQUITETURA · PROMPT 1" if ch_num == 2 else "ENGENHARIA · PROMPT 2"
         )
     )
-    sdr.text((rx + 26, ry + 26), side_hdr, font=font_mono(18), fill=(*accent_rgb, 255))
-    sdr.text((rx + 26, ry + 58), "GPT-6.3 Astra High", font=font_sans(32), fill=(248, 250, 252, 255))
-    sdr.text((rx + 26, ry + 100), f"Skill: impeccable ({lesson['mode']})", font=font_mono(16), fill=(147, 197, 253, 255))
+    sdr.text((rx + 26, ry + 24), side_hdr, font=font_mono(17), fill=(*accent_rgb, 255))
+    sdr.text((rx + 26, ry + 54), "GPT-6.3 Astra High", font=font_sans(31), fill=(248, 250, 252, 255))
+    sdr.text((rx + 26, ry + 94), fit_single_line(f"Skill: impeccable ({lesson['mode']})", font_mono(16), rw - 52, sdr), font=font_mono(16), fill=(147, 197, 253, 255))
 
-    # Files / Modules tree on right card
     items = [
         f"demos/{slug}/DESIGN.md",
         f"demos/{slug}/index.html",
@@ -766,29 +870,36 @@ def render_prompt_terminal_scene(
         f"demos/{slug}/app.js",
         "skills/impeccable/SKILL.md",
     ]
-    iy = ry + 156
+    iy = ry + 142
     for it in items:
-        sdr.rounded_rectangle([rx + 24, iy, rx + rw - 24, iy + 48], radius=10, fill=(23, 31, 48, 220), outline=(255, 255, 255, 20), width=1)
-        sdr.ellipse([rx + 40, iy + 18, rx + 50, iy + 28], fill=(*accent_rgb, 255))
-        sdr.text((rx + 64, iy + 13), it, font=font_mono(17), fill=(226, 232, 240, 255))
-        iy += 62
+        sdr.rounded_rectangle([rx + 24, iy, rx + rw - 24, iy + 44], radius=10, fill=inner_bg, outline=card_border, width=1)
+        sdr.ellipse([rx + 40, iy + 17, rx + 50, iy + 27], fill=(*accent_rgb, 255))
+        sdr.text((rx + 62, iy + 12), fit_single_line(it, font_mono(16), rw - 104, sdr), font=font_mono(16), fill=(226, 232, 240, 255))
+        iy += 56
 
-    # Key takeaway box at bottom of right card
-    tk_y = iy + 18
-    sdr.rounded_rectangle([rx + 24, tk_y, rx + rw - 24, ry + rh - 24], radius=12, fill=(10, 14, 24, 230), outline=(*accent_rgb, 90), width=1)
+    # Key takeaway box at bottom of right card (clean 2-line wrapped title, zero truncation!)
+    tk_y = iy + 14
+    sdr.rounded_rectangle([rx + 24, tk_y, rx + rw - 24, ry + rh - 22], radius=12, fill=(10, 14, 24, 255), outline=accent_border, width=1)
     hl = lesson["code_highlights"][0 if ch_num == 2 else 1]
-    sdr.text((rx + 40, tk_y + 16), hl["title"][:44], font=font_sans(19), fill=(*accent_rgb, 255))
-    for li, ln in enumerate(wrap_lines(hl["takeaway"], font_sans(17), rw - 80, sdr, max_lines=3)):
-        sdr.text((rx + 40, tk_y + 48 + li * 24), ln, font=font_sans(17), fill=(203, 213, 225, 255))
+    hl_title_lines = wrap_lines(hl["title"], font_sans(19), rw - 80, sdr, max_lines=2)
+    cur_ty = tk_y + 14
+    for tln in hl_title_lines:
+        sdr.text((rx + 40, cur_ty), tln, font=font_sans(19), fill=(*accent_rgb, 255))
+        cur_ty += 25
+    cur_ty += 6
+    for ln in wrap_lines(hl["takeaway"], font_sans(17), rw - 80, sdr, max_lines=4):
+        if cur_ty + 22 <= ry + rh - 28:
+            sdr.text((rx + 40, cur_ty), ln, font=font_sans(17), fill=(203, 213, 225, 255))
+            cur_ty += 23
 
     static_canvas = Image.alpha_composite(static_canvas, wm)
 
-    # Pre-wrap prompt text to terminal width
     f_code = font_mono(19)
     f_out = font_mono(17)
-    prompt_wrapped = wrap_lines(prompt_txt, f_code, tw - 70, sdr, max_lines=10)
+    prompt_wrapped = wrap_lines(prompt_txt, f_code, tw - 68, sdr, max_lines=10)
     full_prompt_str = "\n".join(prompt_wrapped)
     n_chars = max(1, len(full_prompt_str))
+    fitted_exec = [fit_single_line(ln, f_out, tw - 64, sdr) for ln in exec_lines]
 
     type_end = min(dur * 0.56, max(12.0, dur * 0.48))
 
@@ -796,13 +907,12 @@ def render_prompt_terminal_scene(
         fr = static_canvas.copy()
         dr = ImageDraw.Draw(fr)
 
-        # Typing phase
         prog = min(1.0, t / max(0.5, type_end))
         vis_chars = int(n_chars * prog)
         typed = full_prompt_str[:vis_chars]
 
-        dr.text((tx + 28, ty + 66), "PROMPT >", font=font_mono(16), fill=(*accent_rgb, 255))
-        cy = ty + 96
+        dr.text((tx + 28, ty + 64), "PROMPT >", font=font_mono(16), fill=(*accent_rgb, 255))
+        cy = ty + 92
         lines_now = typed.split("\n")
         for li, ln in enumerate(lines_now):
             dr.text((tx + 28, cy), ln, font=f_code, fill=(248, 250, 252, 255))
@@ -811,15 +921,14 @@ def render_prompt_terminal_scene(
                 dr.rectangle([tx + 30 + cw, cy + 2, tx + 42 + cw, cy + 24], fill=(*accent_rgb, 255))
             cy += 28
 
-        # Live Astra High execution stream after prompt finishes typing
         if t >= type_end - 0.5:
-            out_y = ty + 406
-            dr.line([(tx + 24, out_y - 16), (tx + tw - 24, out_y - 16)], fill=(255, 255, 255, 26), width=1)
+            out_y = ty + 404
+            dr.line([(tx + 24, out_y - 16), (tx + tw - 24, out_y - 16)], fill=(38, 48, 68, 255), width=1)
             elapsed_out = max(0.0, t - (type_end - 0.5))
-            step_s = max(0.9, (total_d - type_end) / max(1, len(exec_lines) + 1))
-            vis_lines = min(len(exec_lines), int(elapsed_out / step_s) + 1)
+            step_s = max(0.9, (total_d - type_end) / max(1, len(fitted_exec) + 1))
+            vis_lines = min(len(fitted_exec), int(elapsed_out / step_s) + 1)
             for oi in range(vis_lines):
-                ln = exec_lines[oi]
+                ln = fitted_exec[oi]
                 col = (134, 239, 172, 255) if ln.startswith("[ok]") else (
                     (*accent_rgb, 255) if ln.startswith("$") else (186, 204, 226, 255)
                 )
@@ -862,12 +971,17 @@ def render_ch4_walkthrough(lesson: dict[str, Any], dur: float, wm_png: Path, dst
 def render_ch5_code_walkthrough(lang: str, lesson: dict[str, Any], dur: float, wm_png: Path, work: Path, dst: Path) -> Path:
     """Ch 5: Syntax-highlighted real source-code walkthrough pulled directly from demos/<slug>/."""
     demo_dir = DEMOS_DIR / lesson["demo_slug"]
-    accent_rgb = hex_to_rgb(lesson["palette"][2][1]) if len(lesson["palette"]) > 2 else (108, 214, 66)
+    accent_rgb = pick_ui_accent(lesson["palette"])
     base_bg = draw_studio_backdrop(accent_rgb)
     wm = Image.open(wm_png).convert("RGBA")
 
+    editor_bg = (13, 17, 26)
+    hl_row_rgb = blend_rgb(accent_rgb, editor_bg, 0.14)
+    card_bg = (15, 21, 33, 255)
+    accent_border = (*blend_rgb(accent_rgb, (15, 21, 33), 0.42), 255)
+
     highlights = lesson["code_highlights"]
-    slides: list[Path] = []
+    slides: list[tuple[Path, float]] = []
     each_dur = (dur + XF * max(0, len(highlights) - 1)) / max(1, len(highlights))
 
     for idx, hl in enumerate(highlights):
@@ -878,60 +992,73 @@ def render_ch5_code_walkthrough(lang: str, lesson: dict[str, Any], dur: float, w
         dr = ImageDraw.Draw(im)
         draw_chapter_header(dr, 5, lesson["chapters"][4]["label"], lesson["title"], accent_rgb)
 
-        # Code editor window (y=108..740 safe above y=765 subtitles!)
+        # Opaque code editor window (y=108..740 safe above y=765 subtitles!)
         ex, ey, ew, eh = 64, 108, 1310, 634
-        dr.rounded_rectangle([ex, ey, ex + ew, ey + eh], radius=18, fill=(13, 17, 26, 248), outline=(255, 255, 255, 34), width=2)
+        dr.rounded_rectangle([ex, ey, ex + ew, ey + eh], radius=18, fill=(*editor_bg, 255), outline=(48, 60, 82, 255), width=2)
         dr.rounded_rectangle([ex + 2, ey + 2, ex + ew - 2, ey + 48], radius=16, fill=(22, 28, 42, 255))
+        dr.rectangle([ex + 2, ey + 24, ex + ew - 2, ey + 48], fill=(22, 28, 42, 255))
         for di, dc in enumerate([(251, 113, 133), (251, 191, 36), (52, 211, 153)]):
             dr.ellipse([ex + 22 + di * 24, ey + 17, ex + 35 + di * 24, ey + 30], fill=(*dc, 255))
         dr.text((ex + 114, ey + 14), f"demos/{lesson['demo_slug']}/{fname}  ·  L{start_ln}-L{start_ln + len(code_lines) - 1}", font=font_mono(17), fill=(148, 163, 184, 255))
 
-        f_ln = font_mono(18)
-        f_cd = font_mono(19)
+        f_ln = font_mono(17)
+        f_cd = font_mono(18)
+        max_code_x = ex + ew - 28
         y_row = ey + 70
         for li, raw_ln in enumerate(code_lines):
             ln_no = f"{start_ln + li:4d}"
-            # Subtle highlight stripe for lines containing target keywords
             is_key = any(kw.lower() in raw_ln.lower() for kw in hl.get("keywords", []))
             if is_key:
-                dr.rectangle([ex + 10, y_row - 4, ex + ew - 10, y_row + 28], fill=(*accent_rgb, 26))
-                dr.rectangle([ex + 10, y_row - 4, ex + 15, y_row + 28], fill=(*accent_rgb, 220))
-            dr.text((ex + 24, y_row), ln_no, font=f_ln, fill=(100, 116, 139, 255))
-            cx = ex + 96
+                # Pre-blended dark highlight stripe (>=10:1 contrast with syntax tokens) + 4px accent bar
+                dr.rectangle([ex + 8, y_row - 5, ex + ew - 8, y_row + 27], fill=(*hl_row_rgb, 255))
+                dr.rectangle([ex + 8, y_row - 5, ex + 12, y_row + 27], fill=(*accent_rgb, 255))
+            dr.text((ex + 22, y_row), ln_no, font=f_ln, fill=(108, 126, 152, 255))
+            cx = ex + 90
             for tok, rgb in tokenize_code_line(raw_ln, ext):
+                tw_tok = dr.textlength(tok, font=f_cd)
+                if cx + tw_tok > max_code_x:
+                    rem_w = max_code_x - cx
+                    if rem_w > 24:
+                        dr.text((cx, y_row), fit_single_line(tok, f_cd, int(rem_w), dr), font=f_cd, fill=(*rgb, 255))
+                    break
                 dr.text((cx, y_row), tok, font=f_cd, fill=(*rgb, 255))
-                cx += dr.textlength(tok, font=f_cd)
+                cx += tw_tok
             y_row += 36
 
-        # Right callout card: Engineering Takeaway
+        # Right callout card: Engineering Takeaway (opaque)
         rx, ry, rw, rh = 1406, 108, 450, 634
-        dr.rounded_rectangle([rx, ry, rx + rw, ry + rh], radius=18, fill=(15, 21, 33, 236), outline=(*accent_rgb, 88), width=1)
-        dr.text((rx + 26, ry + 28), f"CODE {idx + 1} / {len(highlights)}", font=font_mono(18), fill=(*accent_rgb, 255))
-        t_lines = wrap_lines(hl["title"], font_sans(30), rw - 52, dr, max_lines=3)
-        ty = ry + 66
+        dr.rounded_rectangle([rx, ry, rx + rw, ry + rh], radius=18, fill=card_bg, outline=accent_border, width=1)
+        dr.text((rx + 26, ry + 26), f"CODE {idx + 1} / {len(highlights)}", font=font_mono(18), fill=(*accent_rgb, 255))
+        t_lines = wrap_lines(hl["title"], font_sans(29), rw - 52, dr, max_lines=3)
+        ty = ry + 62
         for tl in t_lines:
-            dr.text((rx + 26, ty), tl, font=font_sans(30), fill=(248, 250, 252, 255))
-            ty += 38
+            dr.text((rx + 26, ty), tl, font=font_sans(29), fill=(248, 250, 252, 255))
+            ty += 37
 
-        dr.line([(rx + 26, ty + 18), (rx + rw - 26, ty + 18)], fill=(255, 255, 255, 28), width=1)
+        dr.line([(rx + 26, ty + 16), (rx + rw - 26, ty + 16)], fill=(42, 54, 76, 255), width=1)
         why_lbl = "POR QUÉ IMPORTA" if lang == "es" else "POR QUE IMPORTA"
-        dr.text((rx + 26, ty + 40), why_lbl, font=font_mono(16), fill=(147, 197, 253, 255))
-        wy = ty + 74
-        for wl in wrap_lines(hl["takeaway"], font_sans(22), rw - 52, dr, max_lines=7):
-            dr.text((rx + 26, wy), wl, font=font_sans(22), fill=(203, 213, 225, 255))
-            wy += 32
+        dr.text((rx + 26, ty + 36), why_lbl, font=font_mono(16), fill=(147, 197, 253, 255))
+        wy = ty + 68
+        for wl in wrap_lines(hl["takeaway"], font_sans(21), rw - 52, dr, max_lines=7):
+            dr.text((rx + 26, wy), wl, font=font_sans(21), fill=(203, 213, 225, 255))
+            wy += 31
 
-        # Keyword badges at bottom
-        ky = ry + rh - 108
+        # Keyword badges at bottom — NEVER sliced mid-word; dynamically sized & row-wrapped!
+        f_kw = font_mono(15)
+        ky = ry + rh - 118
         kx = rx + 26
-        for kw in hl.get("keywords", [])[:3]:
-            kw_s = str(kw)[:18]
-            kw_w = int(dr.textlength(kw_s, font=font_mono(15))) + 22
-            if kx + kw_w > rx + rw - 20:
+        pill_fill = (23, 33, 52, 255)
+        pill_outline = (*blend_rgb(accent_rgb, (23, 33, 52), 0.55), 255)
+        for kw in hl.get("keywords", [])[:4]:
+            kw_s = str(kw)
+            kw_w = int(dr.textlength(kw_s, font=f_kw)) + 26
+            if kx + kw_w > rx + rw - 22 and kx > rx + 26:
                 kx = rx + 26
-                ky += 40
-            dr.rounded_rectangle([kx, ky, kx + kw_w, ky + 32], radius=8, fill=(24, 34, 52, 235), outline=(*accent_rgb, 140), width=1)
-            dr.text((kx + 11, ky + 6), kw_s, font=font_mono(15), fill=(*accent_rgb, 255))
+                ky += 42
+            if ky + 34 > ry + rh - 16:
+                break
+            dr.rounded_rectangle([kx, ky, kx + kw_w, ky + 34], radius=8, fill=pill_fill, outline=pill_outline, width=1)
+            dr.text((kx + 13, ky + 7), kw_s, font=f_kw, fill=(*accent_rgb, 255))
             kx += kw_w + 10
 
         im = Image.alpha_composite(im, wm)
@@ -956,7 +1083,7 @@ def render_ch5_code_walkthrough(lang: str, lesson: dict[str, Any], dur: float, w
 
 def render_ch6_visual_qa_spread(lang: str, lesson: dict[str, Any], dur: float, wm_png: Path, work: Path, dst: Path) -> Path:
     """Ch 6: Desktop 1440px + Mobile 390px side-by-side impeccable Visual QA spread + iteration checklist."""
-    accent_rgb = hex_to_rgb(lesson["palette"][2][1]) if len(lesson["palette"]) > 2 else (108, 214, 66)
+    accent_rgb = pick_ui_accent(lesson["palette"])
     base_bg = draw_studio_backdrop(accent_rgb)
     wm = Image.open(wm_png).convert("RGBA")
 
@@ -967,10 +1094,16 @@ def render_ch6_visual_qa_spread(lang: str, lesson: dict[str, Any], dur: float, w
     dr = ImageDraw.Draw(im)
     draw_chapter_header(dr, 6, lesson["chapters"][5]["label"], lesson["title"], accent_rgb)
 
+    card_bg = (14, 19, 29, 255)
+    item_bg = (21, 29, 45, 255)
+    card_border = (46, 58, 80, 255)
+    accent_border = (*blend_rgb(accent_rgb, (14, 19, 29), 0.52), 255)
+    green_border = (*blend_rgb((108, 214, 66), (21, 29, 45), 0.38), 255)
+
     # Desktop frame (x=64..936, y=112..740)
     dx, dy, dw, dh = 64, 112, 872, 628
-    dr.rounded_rectangle([dx, dy, dx + dw, dy + dh], radius=16, fill=(14, 19, 29, 244), outline=(255, 255, 255, 38), width=2)
-    dr.text((dx + 20, dy + 12), "DESKTOP · 1440 × 900 px · QA PASS", font=font_mono(16), fill=(134, 239, 172, 255))
+    dr.rounded_rectangle([dx, dy, dx + dw, dy + dh], radius=16, fill=card_bg, outline=card_border, width=2)
+    dr.text((dx + 20, dy + 13), "DESKTOP · 1440 × 900 px · QA PASS", font=font_mono(16), fill=(134, 239, 172, 255))
     if desk_shot.exists():
         d_im = Image.open(desk_shot).convert("RGB")
         crop_h = min(d_im.height, int(d_im.width * (dh - 54) / (dw - 12)))
@@ -979,7 +1112,7 @@ def render_ch6_visual_qa_spread(lang: str, lesson: dict[str, Any], dur: float, w
 
     # Mobile frame (x=964..1274, y=112..740)
     mx, my, mw, mh = 964, 112, 310, 628
-    dr.rounded_rectangle([mx, my, mx + mw, my + mh], radius=28, fill=(14, 19, 29, 248), outline=(*accent_rgb, 165), width=2)
+    dr.rounded_rectangle([mx, my, mx + mw, my + mh], radius=28, fill=card_bg, outline=accent_border, width=2)
     dr.text((mx + 26, my + 14), "MOBILE · 390px", font=font_mono(16), fill=(*accent_rgb, 255))
     if mob_shot.exists():
         m_im = Image.open(mob_shot).convert("RGB")
@@ -989,27 +1122,26 @@ def render_ch6_visual_qa_spread(lang: str, lesson: dict[str, Any], dur: float, w
 
     # Right Column: impeccable Critique & Iteration Checklist (x=1306..1856, y=112..740)
     cx, cy, cw, ch = 1306, 112, 550, 628
-    dr.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=18, fill=(15, 21, 33, 238), outline=(255, 255, 255, 32), width=1)
-    hdr = "IMPECCABLE · CRITIQUE & POLISH" if lang == "es" else "IMPECCABLE · CRITIQUE & POLISH"
+    dr.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=18, fill=card_bg, outline=card_border, width=1)
+    hdr = "IMPECCABLE · CRITIQUE & POLISH"
     dr.text((cx + 26, cy + 24), hdr, font=font_mono(17), fill=(*accent_rgb, 255))
     sub = "Iteración verificada en 1440px y 390px" if lang == "es" else "Iteração validada em 1440px e 390px"
     dr.text((cx + 26, cy + 54), sub, font=font_sans(24), fill=(248, 250, 252, 255))
 
-    iy = cy + 108
+    iy = cy + 106
     for item in lesson["critique_checklist"]:
-        dr.rounded_rectangle([cx + 22, iy, cx + cw - 22, iy + 92], radius=12, fill=(22, 30, 46, 224), outline=(108, 214, 66, 70), width=1)
-        dr.ellipse([cx + 38, iy + 34, cx + 60, iy + 56], fill=(108, 214, 66, 255))
-        dr.text((cx + 43, iy + 35), "✓", font=font_sans(17), fill=(10, 14, 22, 255))
+        dr.rounded_rectangle([cx + 22, iy, cx + cw - 22, iy + 96], radius=12, fill=item_bg, outline=green_border, width=1)
+        dr.ellipse([cx + 38, iy + 36, cx + 60, iy + 58], fill=(108, 214, 66, 255))
+        dr.text((cx + 43, iy + 37), "✓", font=font_sans(17), fill=(10, 14, 22, 255))
         lines = wrap_lines(item, font_sans(19), cw - 108, dr, max_lines=3)
-        ly = iy + 18 if len(lines) > 2 else iy + 24
+        ly = iy + (14 if len(lines) >= 3 else 24)
         for ln in lines:
             dr.text((cx + 74, ly), ln, font=font_sans(19), fill=(226, 232, 240, 255))
             ly += 24
-        iy += 108
+        iy += 110
 
-    # Prompt 3 badge at bottom
     p3_lbl = "Prompt 3: critique + polish + adapt"
-    dr.text((cx + 26, cy + ch - 42), p3_lbl, font=font_mono(16), fill=(147, 197, 253, 255))
+    dr.text((cx + 26, cy + ch - 40), p3_lbl, font=font_mono(16), fill=(147, 197, 253, 255))
 
     im = Image.alpha_composite(im, wm)
     png_out = work / "ch6_qa.png"
@@ -1028,7 +1160,7 @@ def render_ch6_visual_qa_spread(lang: str, lesson: dict[str, Any], dur: float, w
 
 def render_ch7_links_challenge(lang: str, lesson: dict[str, Any], dur: float, wm_png: Path, work: Path, dst: Path) -> Path:
     """Ch 7: Live Demo URL + GitHub Repo + impeccable Skill + Student Challenge card."""
-    accent_rgb = hex_to_rgb(lesson["palette"][2][1]) if len(lesson["palette"]) > 2 else (108, 214, 66)
+    accent_rgb = pick_ui_accent(lesson["palette"])
     base_bg = draw_studio_backdrop(accent_rgb)
     wm = Image.open(wm_png).convert("RGBA")
 
@@ -1036,9 +1168,15 @@ def render_ch7_links_challenge(lang: str, lesson: dict[str, Any], dur: float, wm
     dr = ImageDraw.Draw(im)
     draw_chapter_header(dr, 7, lesson["chapters"][6]["label"], lesson["title"], accent_rgb)
 
-    # Top QA Status banner (y=114..182)
+    card_bg = (15, 21, 33, 255)
+    inner_bg = (22, 30, 46, 255)
+    card_border = (46, 58, 80, 255)
+    accent_border = (*blend_rgb(accent_rgb, (15, 21, 33), 0.52), 255)
+    qa_border = (*blend_rgb((108, 214, 66), (14, 24, 22), 0.55), 255)
+
+    # Top QA Status banner (opaque, y=114..182)
     bx, by, bw = 64, 114, 1792
-    dr.rounded_rectangle([bx, by, bx + bw, by + 68], radius=14, fill=(14, 24, 22, 236), outline=(108, 214, 66, 150), width=1)
+    dr.rounded_rectangle([bx, by, bx + bw, by + 68], radius=14, fill=(14, 24, 22, 255), outline=qa_border, width=1)
     qa_txt = (
         "PLAYWRIGHT QA PASS · 0 ERRORES CONSOLA · 0 IMÁGENES ROTAS · 0px OVERFLOW EN 1440px & 390px"
         if lang == "es"
@@ -1048,38 +1186,48 @@ def render_ch7_links_challenge(lang: str, lesson: dict[str, Any], dur: float, wm
 
     # Left Card: Live Demo + GitHub Repo + impeccable Skill URLs (x=64..1020, y=210..736)
     lx, ly, lw, lh = 64, 210, 956, 526
-    dr.rounded_rectangle([lx, ly, lx + lw, ly + lh], radius=20, fill=(15, 21, 33, 240), outline=(255, 255, 255, 34), width=1)
+    dr.rounded_rectangle([lx, ly, lx + lw, ly + lh], radius=20, fill=card_bg, outline=card_border, width=1)
     res_hdr = "RECURSOS EN VIVO DE ESTA CLASE" if lang == "es" else "RECURSOS AO VIVO DESTA AULA"
-    dr.text((lx + 32, ly + 28), res_hdr, font=font_mono(18), fill=(147, 197, 253, 255))
+    dr.text((lx + 32, ly + 26), res_hdr, font=font_mono(18), fill=(147, 197, 253, 255))
 
     cards = [
         ("LIVE DEMO INTERACTIVA" if lang == "es" else "DEMO INTERATIVA AO VIVO", lesson["demo_url_live"], (108, 214, 66)),
         ("REPOSITORIO GITHUB (CÓDIGO + DESIGN.MD)" if lang == "es" else "REPOSITÓRIO GITHUB (CÓDIGO + DESIGN.MD)", lesson["repo_url"], (96, 165, 250)),
         ("SKILL IMPECCABLE (SKILL.MD)", lesson["skill_url"], (192, 132, 252)),
     ]
-    cy = ly + 80
+    f_url = font_mono(17)
+    cy = ly + 74
     for title_c, url_c, col_c in cards:
-        dr.rounded_rectangle([lx + 28, cy, lx + lw - 28, cy + 124], radius=14, fill=(22, 30, 46, 232), outline=(*col_c, 120), width=1)
+        box_border = (*blend_rgb(col_c, (22, 30, 46), 0.52), 255)
+        dr.rounded_rectangle([lx + 28, cy, lx + lw - 28, cy + 128], radius=14, fill=inner_bg, outline=box_border, width=1)
         dr.text((lx + 48, cy + 18), title_c, font=font_mono(17), fill=(*col_c, 255))
-        dr.text((lx + 48, cy + 56), url_c[:76], font=font_mono(19), fill=(248, 250, 252, 255))
+        url_lines = wrap_url_lines(url_c, f_url, lw - 120, dr, max_lines=2)
+        uy = cy + (54 if len(url_lines) == 1 else 48)
+        for uln in url_lines:
+            dr.text((lx + 48, uy), uln, font=f_url, fill=(248, 250, 252, 255))
+            uy += 26
         cy += 144
 
-    # Right Card: Student Challenge (x=1052..1856, y=210..736)
+    # Right Card: Student Challenge (x=1052..1856, y=210..736) — clean 2-line wrapped title, zero mid-word cuts!
     rx, ry, rw, rh = 1052, 210, 804, 526
-    dr.rounded_rectangle([rx, ry, rx + rw, ry + rh], radius=20, fill=(18, 24, 38, 242), outline=(*accent_rgb, 145), width=2)
+    dr.rounded_rectangle([rx, ry, rx + rw, ry + rh], radius=20, fill=(17, 23, 36, 255), outline=accent_border, width=2)
     ch_hdr = "RETO PRÁCTICO DEL ESTUDIANTE" if lang == "es" else "DESAFIO PRÁTICO DO ALUNO"
-    dr.text((rx + 36, ry + 32), ch_hdr, font=font_mono(19), fill=(*accent_rgb, 255))
-    dr.text((rx + 36, ry + 72), lesson["title"][:44], font=font_sans(32), fill=(248, 250, 252, 255))
-    dr.line([(rx + 36, ry + 128), (rx + rw - 36, ry + 128)], fill=(255, 255, 255, 28), width=1)
+    dr.text((rx + 36, ry + 30), ch_hdr, font=font_mono(18), fill=(*accent_rgb, 255))
+    ch_title_lines = wrap_lines(lesson["title"], font_sans(31), rw - 72, dr, max_lines=2)
+    cty = ry + 66
+    for tln in ch_title_lines:
+        dr.text((rx + 36, cty), tln, font=font_sans(31), fill=(248, 250, 252, 255))
+        cty += 40
+    div_y = cty + 14
+    dr.line([(rx + 36, div_y), (rx + rw - 36, div_y)], fill=(46, 58, 80, 255), width=1)
 
-    ty = ry + 158
-    for ln in wrap_lines(lesson["student_challenge"], font_sans(27), rw - 72, dr, max_lines=7):
-        dr.text((rx + 36, ty), ln, font=font_sans(27), fill=(226, 232, 240, 255))
-        ty += 40
+    ty = div_y + 28
+    for ln in wrap_lines(lesson["student_challenge"], font_sans(26), rw - 72, dr, max_lines=7):
+        dr.text((rx + 36, ty), ln, font=font_sans(26), fill=(226, 232, 240, 255))
+        ty += 39
 
-    # Bottom footer inside right card
     foot = "Aulas de IA · GPT-6.3 Astra High + impeccable"
-    dr.text((rx + 36, ry + rh - 52), foot, font=font_mono(17), fill=(148, 163, 184, 255))
+    dr.text((rx + 36, ry + rh - 50), foot, font=font_mono(17), fill=(148, 163, 184, 255))
 
     im = Image.alpha_composite(im, wm)
     png_out = work / "ch7_challenge.png"
