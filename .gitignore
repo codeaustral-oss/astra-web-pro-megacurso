@@ -2,10 +2,15 @@
 course-video/captures/
 course-video/build/
 course-video/qa/
+course-video/real-codex-captures/
+course-video/colab-audio/
 course-video/web-upload-*/
+course-video/vm_*.png
 *.mp4
 *.wav
+*.flac
 *.m4a
+*.tar.gz
 __pycache__/
 *.pyc
 .DS_Store

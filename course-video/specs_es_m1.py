@@ -103,7 +103,7 @@ LESSONS_ES_M1: dict[int, dict] = {
                 "id": "ch2",
                 "label": "Arquitectura & Prompt 1 en Astra High",
                 "text": (
-                    "Con el mundo visual definido, abrimos nuestra terminal y lanzamos GPT-6.3 Astra High con razonamiento profundo activado. "
+                    "Con el mundo visual definido, abrimos Codex Desktop y seleccionamos GPT-6.3 Astra High con razonamiento profundo activado. "
                     "El primer prompt nunca debe pedirlo todo revuelto en un párrafo desordenado; debe establecer una arquitectura de archivos limpia y un contrato de diseño explícito. "
                     "Le indicamos a Astra que consulte primero skills barra impeccable barra SKILL punto md y que cree cuatro piezas sincronizadas dentro de demos barra cero uno casa brava: "
                     "un documento DESIGN punto md con la paleta, la jerarquía tipográfica y el ritmo de secciones, seguido de un index punto html semántico, una hoja styles punto css ordenada por capas y un archivo app punto js modular. "
